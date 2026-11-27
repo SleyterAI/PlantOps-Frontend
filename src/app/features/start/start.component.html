@@ -1,50 +1,96 @@
 <div class="welcome-container">
-  <!-- Tarjeta de Bienvenida con el Slogan -->
-  <div class="welcome-hero-card">
-    <div class="hero-badge">
-      <span class="material-symbols-outlined">verified</span>
-      <span>Sistema de gestión de devoluciones</span>
+  <!-- Tarjeta Principal de Bienvenida Operativa -->
+  <section class="welcome-hero-card" aria-labelledby="welcome-title">
+    <div class="hero-top-row">
+      <div class="hero-badge">
+        <span class="material-symbols-outlined" aria-hidden="true">precision_manufacturing</span>
+        <span>PlantOps Food · Planta y Sedes</span>
+      </div>
+      <span class="fefo-tag">Criterio FEFO activo</span>
     </div>
 
-    <h1>Inicia tus devoluciones acá</h1>
-    <p class="slogan">Devoluciones simples, rápidas y transparentes.</p>
+    <h1 id="welcome-title">Centro operativo de lotes, calidad y sedes</h1>
+    <p class="slogan">
+      Conservas enlatadas y bebidas envasadas trazables en tiempo real: evita quiebres,
+      vencimientos próximos y lotes con defectos de sellado en venta.
+    </p>
 
     <div class="hero-actions">
-      <a routerLink="/mis-compras" class="btn-primary">
-        <span class="material-symbols-outlined">shopping_bag</span>
-        Ver mis compras
+      <a routerLink="/produccion-lotes" class="btn-primary">
+        <span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>
+        <span>Producción y lotes</span>
       </a>
-      <a routerLink="/mis-devoluciones" class="btn-secondary">
-        <span class="material-symbols-outlined">assignment_return</span>
-        Ver mis devoluciones
+      <a routerLink="/inventario-fefo" class="btn-secondary">
+        <span class="material-symbols-outlined" aria-hidden="true">event_available</span>
+        <span>Inventario FEFO</span>
+      </a>
+      <a routerLink="/calidad-reclamaciones" class="btn-ghost">
+        <span class="material-symbols-outlined" aria-hidden="true">health_and_safety</span>
+        <span>Calidad y reclamaciones</span>
       </a>
     </div>
-  </div>
+  </section>
 
-  <!-- Sección de Características / Beneficios del PDF -->
-  <div class="features-grid">
-    <div class="feature-card">
-      <div class="feature-icon-box">
-        <span class="material-symbols-outlined">local_shipping</span>
+  <!-- Cuatro Procesos Medulares -->
+  <section class="features-grid" aria-label="Procesos medulares de PlantOps Food">
+    <article class="feature-card">
+      <div class="feature-icon-box" aria-hidden="true">
+        <span class="material-symbols-outlined">factory</span>
       </div>
-      <h3>Seguimiento en tiempo real</h3>
-      <p>Monitorea el estado exacto de tus productos devueltos en cada etapa del proceso.</p>
-    </div>
+      <span class="feature-step">01 · Planta</span>
+      <h3>Producción y generación de lotes</h3>
+      <p>
+        Registra corridas de enlatado y envasado con trazabilidad de origen desde el primer minuto.
+      </p>
+      <a routerLink="/produccion-lotes" class="feature-link">
+        <span>Ir a lotes</span>
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </a>
+    </article>
 
-    <div class="feature-card">
-      <div class="feature-icon-box">
+    <article class="feature-card">
+      <div class="feature-icon-box" aria-hidden="true">
+        <span class="material-symbols-outlined">schedule</span>
+      </div>
+      <span class="feature-step">02 · Almacén</span>
+      <h3>Inventario bajo criterio FEFO</h3>
+      <p>
+        Prioriza salidas según fecha de vencimiento para reducir mermas y detectar existencias críticas.
+      </p>
+      <a routerLink="/inventario-fefo" class="feature-link">
+        <span>Ver existencias</span>
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </a>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon-box feature-icon-box--accent" aria-hidden="true">
         <span class="material-symbols-outlined">verified_user</span>
       </div>
-      <h3>Proceso fácil y transparente</h3>
-      <p>Solicita devoluciones con pocos clics y obtén respuestas claras sin complicaciones.</p>
-    </div>
+      <span class="feature-step">03 · Inocuidad</span>
+      <h3>Control de calidad y reclamaciones</h3>
+      <p>
+        Bloquea lotes con defectos de sellado y gestiona reclamaciones de sedes sin riesgo comercial.
+      </p>
+      <a routerLink="/calidad-reclamaciones" class="feature-link">
+        <span>Revisar calidad</span>
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </a>
+    </article>
 
-    <div class="feature-card">
-      <div class="feature-icon-box">
-        <span class="material-symbols-outlined">support_agent</span>
+    <article class="feature-card">
+      <div class="feature-icon-box" aria-hidden="true">
+        <span class="material-symbols-outlined">local_shipping</span>
       </div>
-      <h3>Soporte al cliente</h3>
-      <p>Nuestro equipo de operaciones está disponible para ayudarte ante cualquier consulta.</p>
-    </div>
-  </div>
+      <span class="feature-step">04 · Logística</span>
+      <h3>Distribución en mapa y reposiciones</h3>
+      <p>
+        Sigue envíos estimados hacia sedes comerciales y audita cada reposición despachada.
+      </p>
+      <a routerLink="/distribucion-sedes" class="feature-link">
+        <span>Abrir mapa de sedes</span>
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </a>
+    </article>
+  </section>
 </div>
