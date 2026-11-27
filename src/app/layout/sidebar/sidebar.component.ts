@@ -33,14 +33,14 @@ export class SidebarComponent {
   });
 
   // Menú adaptado al dominio de SoftDevoluciones (Cliente / Operador)
-  private readonly clientMenu: MenuItem[] = [
+  private readonly operatorMenu: MenuItem[] = [
     { id: 'inicio', label: 'Inicio', icon: 'home', route: '/start' },
     { id: 'compras', label: 'Mis compras', icon: 'shopping_bag', route: '/my-orders' },
     { id: 'devoluciones', label: 'Mis devoluciones', icon: 'assignment_return', route: '/my-returns' },
     { id: 'perfil', label: 'Mi perfil', icon: 'person', route: '/my-perfil' }
   ];
 
-  private readonly operatorMenu: MenuItem[] = [
+  private readonly adminMenu: MenuItem[] = [
     { id: 'devoluciones-admin', label: 'Devoluciones', icon: 'sync_alt', route: '/admin/returns' },
     { id: 'compras-admin', label: 'Compras', icon: 'receipt_long', route: '/admin/orders' },
     { id: 'gestion', label: 'Usuarios', icon: 'person', route: '/admin/users' }
@@ -48,7 +48,7 @@ export class SidebarComponent {
 
   gestionMenu = computed(() => {
     const isAdmin = this.authCookieService.isAdmin();
-    return isAdmin ? this.operatorMenu : this.clientMenu;
+    return isAdmin ? this.adminMenu : this.operatorMenu;
   });
 
   toggleUserMenu() {
