@@ -1,0 +1,58 @@
+<header class="topbar">
+
+  <button class="mobile-toggle-btn" (click)="toggleMenu()" aria-label="Abrir menú">
+    <span class="material-symbols-outlined">menu</span>
+  </button>
+
+  <div class="breadcrumbs">
+    @for (crumb of breadcrumbs(); track $index; let last = $last) {
+      <span [class.active]="last">{{ crumb }}</span>
+      @if (!last) {
+        <span class="separator">/</span>
+      }
+    }
+  </div>
+
+  <div class="actions">
+    <button class="icon-btn" aria-label="Buscar">
+      <span class="material-symbols-outlined">search</span>
+    </button>
+    <button class="icon-btn" aria-label="Notificaciones">
+      <span class="material-symbols-outlined">notifications</span>
+    </button>
+
+    <!-- Contenedor del Avatar y su Menú -->
+    <div class="avatar-container">
+
+      <!-- Avatar que actúa como botón -->
+      <div class="topbar-avatar" (click)="toggleUserMenu()">
+        {{ email | initials }}
+      </div>
+
+      <!-- Menú Desplegable -->
+      @if (isUserMenuOpen()) {
+        <div class="topbar-dropdown">
+
+          <div class="dropdown-header">
+            <span class="user-name">Carlos Álvarez</span>
+            <span class="user-email">{{ email }}</span>
+          </div>
+
+          <div class="dropdown-divider"></div>
+
+          <button class="dropdown-item" routerLink="/mi-perfil" (click)="closeMenu()">
+            <span class="material-symbols-outlined">person</span>
+            Mi perfil
+          </button>
+
+          <div class="dropdown-divider"></div>
+
+          <button class="dropdown-item logout-btn" (click)="logout()">
+            <span class="material-symbols-outlined">logout</span>
+            Cerrar sesión
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</header>
