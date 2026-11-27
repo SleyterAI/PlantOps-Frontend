@@ -7,31 +7,36 @@
   <!-- Logo y Brand -->
   <div class="brand">
     <div class="brand-icon">
-      <span class="material-symbols-outlined">box</span>
+      <span class="material-symbols-outlined">precision_manufacturing</span>
     </div>
-    <span class="brand-name">SoftDevoluciones</span>
+    <div class="brand-copy">
+      <span class="brand-name">PlantOps <span>Food</span></span>
+      <span class="brand-sub">TRAZABILIDAD FEFO</span>
+    </div>
   </div>
 
   <!-- Selector de Espacio / Rol -->
   <div class="space-selector">
-    <div class="space-icon">SD</div>
+    <div class="space-icon">PF</div>
     <div class="space-info">
-      <span class="space-title">Gestión de Devoluciones</span>
-      <span class="space-subtitle">Sistema corporativo</span>
+      <span class="space-title">Planta y Sedes</span>
+      <span class="space-subtitle">Conservas y bebidas</span>
     </div>
     <span class="material-symbols-outlined expand-icon">unfold_more</span>
   </div>
 
   <nav class="nav-menu">
     <div class="nav-section">
-      <span class="section-title">MENÚ PRINCIPAL</span>
+      <span class="section-title">OPERACIÓN CENTRALIZADA</span>
       <ul>
         @for (item of gestionMenu(); track item.id) {
           <li>
             <a [routerLink]="item.route"
-               routerLinkActive="active" class="nav-item" (click)="closeMobileMenu()">
+               routerLinkActive="active"
+               class="nav-item"
+               (click)="closeMobileMenu()">
               <span class="material-symbols-outlined">{{ item.icon }}</span>
-              {{ item.label }}
+              <span class="nav-text">{{ item.label }}</span>
             </a>
           </li>
         }
@@ -44,14 +49,14 @@
 
     @if (isUserMenuOpen()) {
       <div class="user-menu-dropdown">
-        <button class="menu-item" routerLink="/mi-perfil" (click)="closeMenu(); closeMobileMenu()">
+        <button type="button" class="menu-item" routerLink="/mi-perfil" (click)="closeMenu(); closeMobileMenu()">
           <span class="material-symbols-outlined">person</span>
           Mi perfil
         </button>
 
         <div class="menu-divider"></div>
 
-        <button class="menu-item logout-btn" (click)="logout()">
+        <button type="button" class="menu-item logout-btn" (click)="logout()">
           <span class="material-symbols-outlined">logout</span>
           Cerrar sesión
         </button>
