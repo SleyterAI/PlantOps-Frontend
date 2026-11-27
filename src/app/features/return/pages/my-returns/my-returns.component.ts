@@ -3,7 +3,7 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { ReturnClientService } from '../../services/return-client.service';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { ReturnClientResponse } from '../../interfaces/return.interface';
+import { ReturnClientResponse } from '../../models/return.interface';
 import { DateFormatPipe } from '../../../../core/pipes/date-format.pipe';
 
 @Component({

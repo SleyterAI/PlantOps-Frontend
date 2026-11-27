@@ -4,7 +4,7 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { AuthCookieService } from '../../../user/services/auth-cookie.service';
 import { Router } from '@angular/router';
-import { OrderResponse } from '../../interfaces/order.interface';
+import { OrderResponse } from '../../models/order.interface';
 
 @Component({
   selector: 'app-orders',

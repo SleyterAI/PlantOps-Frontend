@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { ReturnAdminService } from '../../services/return-admin.service';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { ReturnEstadoRequest } from '../../interfaces/return.interface';
+import { ReturnEstadoRequest } from '../../models/return.interface';
 import { ToastComponent } from '../../../../components/toast/toast.component';
 import { TimeAgoPipe } from '../../../../core/pipes/time-ago.pipe';
 import { DatePipe, NgClass } from '@angular/common';

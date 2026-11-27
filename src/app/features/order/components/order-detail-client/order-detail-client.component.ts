@@ -3,7 +3,7 @@ import { ActivatedRoute, RouterLink, Router } from "@angular/router";
 import { rxResource } from "@angular/core/rxjs-interop";
 import { CommonModule, DecimalPipe } from "@angular/common";
 import { OrderService } from "../../services/order.service";
-import { OrderResponse } from "../../interfaces/order.interface";
+import { OrderResponse } from "../../models/order.interface";
 
 @Component({
   selector: 'app-order-detail',

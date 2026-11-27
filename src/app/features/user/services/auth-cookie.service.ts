@@ -2,10 +2,10 @@ import { Injectable, signal, computed, PLATFORM_ID, inject } from '@angular/core
 import { isPlatformBrowser } from '@angular/common';
 import { jwtDecode } from 'jwt-decode';
 import { environment } from '../../../environments/environment';
-import { LoginRequest, LoginResponse } from "../interfaces/login.interface";
+import { LoginRequest, LoginResponse } from "../models/login.interface";
 import { Observable, tap } from "rxjs";
 import { HttpClient } from '@angular/common/http';
-import { JwtPayload } from '../interfaces/jwt.interface';
+import { JwtPayload } from '../models/jwt.interface';
 
 @Injectable({
   providedIn: 'root'
@@ -14,7 +14,6 @@ export class AuthCookieService {
   private platformId = inject(PLATFORM_ID);
   private http = inject(HttpClient);
   private apiUrl = `${environment.apiUrl}/auth`;
-
 
   private tokenSignal = signal<string | null>(this.getCookie('access_token'));
 
@@ -25,8 +24,8 @@ export class AuthCookieService {
     if (!token) return null;
     const decoded = jwtDecode<JwtPayload>(token);
     return decoded.role;
-
   });
+
   public isAdmin = computed(() => this.userRole() === 'ROLE_ADMIN');
   public isUser = computed(() => this.userRole() === 'ROLE_USER');
 

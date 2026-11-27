@@ -1,10 +1,10 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { OrderResponse } from '../interfaces/order.interface';
+import { OrderResponse } from '../models/order.interface';
 
 import { environment } from '../../../environments/environment';
-import { OrderDetailResponseDto, OrderDetForProduct } from '../interfaces/order-detail.interface';
+import { OrderDetailResponseDto, OrderDetForProduct } from '../models/order-detail.interface';
 
 @Injectable({
   providedIn: 'root'

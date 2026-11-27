@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ReturnClientService } from '../../services/return-client.service';
-import { ReturnRequest } from '../../interfaces/return.interface';
+import { ReturnRequest } from '../../models/return.interface';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { OrderService } from '../../../order/services/order.service';
 

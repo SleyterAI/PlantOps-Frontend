@@ -3,7 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
-import { ReturnAdminResponse } from '../interfaces/return.interface';
+import { ReturnAdminResponse } from '../models/return.interface';
 
 @Injectable({
   providedIn: 'root'

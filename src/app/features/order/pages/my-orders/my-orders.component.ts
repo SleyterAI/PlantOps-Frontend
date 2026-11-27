@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { OrderService } from '../../services/order.service';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { OrderResponse } from '../../interfaces/order.interface';
+import { OrderResponse } from '../../models/order.interface';
 
 export interface CompraItem {
   id: string;
