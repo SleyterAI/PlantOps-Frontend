@@ -1,6 +1,6 @@
 <header class="topbar">
 
-  <button class="mobile-toggle-btn" (click)="toggleMenu()" aria-label="Abrir menú">
+  <button type="button" class="mobile-toggle-btn" (click)="toggleMenu()" aria-label="Abrir menú">
     <span class="material-symbols-outlined">menu</span>
   </button>
 
@@ -14,12 +14,15 @@
   </div>
 
   <div class="actions">
-    <button class="icon-btn" aria-label="Buscar">
+    <button type="button" class="icon-btn" aria-label="Buscar lotes o sedes">
       <span class="material-symbols-outlined">search</span>
     </button>
-    <button class="icon-btn" aria-label="Notificaciones">
+    <button type="button" class="icon-btn" aria-label="Alertas FEFO y calidad">
       <span class="material-symbols-outlined">notifications</span>
+      <span class="notif-dot"></span>
     </button>
+
+    <div class="topbar-divider"></div>
 
     <!-- Contenedor del Avatar y su Menú -->
     <div class="avatar-container">
@@ -36,18 +39,19 @@
           <div class="dropdown-header">
             <span class="user-name">Carlos Álvarez</span>
             <span class="user-email">{{ email }}</span>
+            <span class="user-context">PlantOps Food · Planta y Sedes</span>
           </div>
 
           <div class="dropdown-divider"></div>
 
-          <button class="dropdown-item" routerLink="/mi-perfil" (click)="closeMenu()">
+          <button type="button" class="dropdown-item" routerLink="/mi-perfil" (click)="closeMenu()">
             <span class="material-symbols-outlined">person</span>
             Mi perfil
           </button>
 
           <div class="dropdown-divider"></div>
 
-          <button class="dropdown-item logout-btn" (click)="logout()">
+          <button type="button" class="dropdown-item logout-btn" (click)="logout()">
             <span class="material-symbols-outlined">logout</span>
             Cerrar sesión
           </button>
