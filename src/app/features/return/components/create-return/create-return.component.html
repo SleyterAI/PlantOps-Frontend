@@ -1,0 +1,84 @@
+<div class="solicitud-container">
+
+  <!-- Cabecera -->
+  <div class="content-header">
+    <h2>Solicitar devolución</h2>
+    <p class="section-desc">Completa la información de tu solicitud de devolución.</p>
+  </div>
+
+  @if (orderDetailResource.value(); as order) {
+    <div class="solicitud-layout-grid">
+
+      <div class="product-summary-box">
+        <div class="product-img-wrapper">
+          <img [src]="order.product_imageUrl" [alt]="order.product_name" class="product-img" />
+        </div>
+        <div class="product-info-details">
+          <h4>{{ order.product_name }}</h4>
+          <p class="text-muted">Precio unitario: S/ {{ order.orderDetail_unitPrice | number:'1.2-2' }}</p>
+          <p class="text-muted">Comprados: {{ order.orderDetail_quantity }}</p>
+          <p class="text-muted avail-text">Disponibles para devolución: <br><strong>{{ order.orderDetail_quantity }}</strong></p>
+        </div>
+      </div>
+
+      <!-- Columna Derecha: Formulario -->
+      <div class="form-card-wrapper">
+        <form [formGroup]="devolucionForm" (ngSubmit)="createReturn(order.orderDetail_id)" novalidate>
+
+          <!-- Cantidad a devolver -->
+          <div class="form-group horizontal-group">
+            <label for="quantity">Cantidad a devolver</label>
+            <div class="input-with-note">
+              <input
+                id="quantity"
+                type="number"
+                formControlName="quantity"
+                min="1"
+                [max]="order.orderDetail_quantity"
+                [class.is-invalid]="devolucionForm.get('quantity')?.invalid && devolucionForm.get('quantity')?.touched"
+              />
+              <span class="max-note">(Máx. {{ order.orderDetail_quantity }})</span>
+            </div>
+          </div>
+          @if (devolucionForm.get('quantity')?.invalid && devolucionForm.get('quantity')?.touched) {
+            <span class="error-msg">Ingresa una cantidad válida (entre 1 y {{ order.orderDetail_quantity }})</span>
+          }
+
+          <!-- Motivo de devolución -->
+          <div class="form-group">
+            <label for="reason">Motivo de devolución</label>
+            <select id="reason" formControlName="reason">
+              @for (opcion of motivosOpciones; track opcion) {
+                <option [value]="opcion">{{ opcion }}</option>
+              }
+            </select>
+          </div>
+
+          <!-- Descripción (opcional) -->
+          <div class="form-group">
+            <label for="comment">Descripción (opcional)</label>
+            <textarea
+              id="comment"
+              formControlName="comment"
+              rows="3"
+              placeholder="Explica brevemente el inconveniente con el producto..."
+            ></textarea>
+          </div>
+
+          <!-- Botones de Acción -->
+          <div class="form-actions">
+            <button type="button" class="btn-cancel" (click)="onCancelar()">Cancelar</button>
+            <button type="submit" class="btn-submit" [disabled]="devolucionForm.invalid">Enviar solicitud</button>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  } @else {
+    <div class="mensaje-box">
+      <p class="loading-text">Cargando información del producto...</p>
+    </div>
+  }
+
+</div>
