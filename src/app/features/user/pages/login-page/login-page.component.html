@@ -1,112 +1,202 @@
 <div class="login-container">
-  <!-- Columna Izquierda: Branding y Beneficios -->
-  <div class="login-banner">
+  <!-- Columna Izquierda: Branding y Pilares Operativos -->
+  <section class="login-banner" aria-label="Información de PlantOps Food">
     <div class="brand-header">
-      <div class="logo-box">
-        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+      <div class="logo-box" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+          <path d="M2 17l10 5 10-5"></path>
+          <path d="M2 12l10 5 10-5"></path>
+        </svg>
       </div>
-      <h1>SoftDevoluciones</h1>
+      <div class="brand-title-group">
+        <h1>PlantOps <span>Food</span></h1>
+        <span class="brand-tag">PLANTA & SEDES</span>
+      </div>
     </div>
 
     <div class="banner-content">
-      <h2>Sistema de gestión de devoluciones</h2>
-      <p class="subtitle">Devoluciones simples, rápidas y transparentes.</p>
+      <span class="eyebrow">Trazabilidad centralizada en tiempo real</span>
+      <h2>Control de lotes, FEFO y despacho sin hojas aisladas</h2>
+      <p class="subtitle">
+        Conecta tu planta de conservas y bebidas con tus sedes comerciales: vencimientos,
+        calidad de sellado y reposiciones auditadas en un solo lugar.
+      </p>
 
-      <!-- Ilustración de caja / 3D Mockup -->
-      <div class="box-illustration">
-        <div class="cardboard-box">
-          <div class="box-arrow">↺</div>
+      <!-- Visualización esquemática de Lote / Cadena FEFO y Sedes -->
+      <div class="trace-visual" aria-hidden="true">
+        <div class="trace-card trace-card--back"></div>
+        <div class="trace-card trace-card--front">
+          <div class="trace-card-top">
+            <span class="lot-badge">LOTE #LOT-2026-084</span>
+            <span class="fefo-pill">FEFO ACTIVO</span>
+          </div>
+          <div class="trace-metric">
+            <span class="metric-label">Sellado & Caducidad</span>
+            <span class="metric-value">Aprobado · 142d</span>
+          </div>
+          <div class="trace-route">
+            <span class="route-dot route-dot--origin"></span>
+            <span class="route-line"></span>
+            <span class="route-label">Planta → Sede Norte</span>
+            <span class="route-line"></span>
+            <span class="route-dot route-dot--dest"></span>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Lista de características -->
+    <!-- 4 Procesos Medulares -->
     <div class="banner-features">
       <div class="feature-item">
-        <div class="feature-icon">✓</div>
-        <span>Seguimiento en tiempo real</span>
+        <span class="feature-icon" aria-hidden="true">✓</span>
+        <span>Producción y lotes</span>
       </div>
       <div class="feature-item">
-        <div class="feature-icon">✓</div>
-        <span>Proceso fácil y transparente</span>
+        <span class="feature-icon" aria-hidden="true">✓</span>
+        <span>Inventario FEFO</span>
       </div>
       <div class="feature-item">
-        <div class="feature-icon">✓</div>
-        <span>Soporte al cliente</span>
+        <span class="feature-icon" aria-hidden="true">✓</span>
+        <span>Calidad y sellado</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon" aria-hidden="true">✓</span>
+        <span>Mapa y reposiciones</span>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Columna Derecha: Formulario de Login -->
-  <div class="login-form-wrapper">
+  <!-- Columna Derecha: Formulario de Acceso -->
+  <main class="login-form-wrapper">
     <div class="login-form-card">
       <div class="form-header">
+        <span class="form-badge">Acceso operativo</span>
         <h2>Iniciar sesión</h2>
-        <p>Ingresa con tu cuenta para continuar</p>
+        <p>Ingresa tus credenciales corporativas para gestionar planta y sedes</p>
       </div>
 
-      <form [formGroup]="loginForm" (ngSubmit)="login()" novalidate>
+      <!-- Mensaje de error general de autenticación (opcional desde componente) -->
+      @if (authError()) {
+        <div class="alert-banner" role="alert">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span>{{ authError() }}</span>
+        </div>
+      }
 
+      <form [formGroup]="loginForm" (ngSubmit)="login()" novalidate>
         <!-- Campo Correo Electrónico -->
         <div class="input-group">
-          <label for="email">Correo electrónico</label>
-          <input
-            id="email"
-            type="email"
-            formControlName="email"
-            placeholder="cliente@correo.com"
-            [class.is-invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
-          />
+          <label for="email">Correo corporativo</label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </span>
+            <input
+              id="email"
+              type="email"
+              autocomplete="email"
+              formControlName="email"
+              placeholder="operaciones@plantopsfood.com"
+              [class.is-invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
+            />
+          </div>
           @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
-            <span class="error-msg">Ingresa un correo electrónico válido</span>
+            <span class="error-msg" role="alert">Ingresa un correo corporativo válido</span>
           }
         </div>
 
         <!-- Campo Contraseña -->
         <div class="input-group">
           <label for="password">Contraseña</label>
-          <div class="password-wrapper">
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
             <input
               id="password"
               [type]="showPassword() ? 'text' : 'password'"
+              autocomplete="current-password"
               formControlName="password"
-              placeholder="••••••••"
+              placeholder="••••••••••••"
+              class="has-toggle"
               [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
             />
-            <button type="button" class="toggle-password" (click)="togglePassword()" aria-label="Mostrar contraseña">
+            <button
+              type="button"
+              class="toggle-password"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+              [attr.aria-pressed]="showPassword()"
+            >
               @if (showPassword()) {
-                <!-- Icono Ojo Cerrado -->
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
               } @else {
-                <!-- Icono Ojo Abierto -->
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
               }
             </button>
           </div>
           @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
-            <span class="error-msg">La contraseña es obligatoria</span>
+            <span class="error-msg" role="alert">La contraseña es obligatoria</span>
           }
         </div>
 
-        <!-- Opciones adicionales (Recordarme / Olvidaste contraseña) -->
+        <!-- Opciones adicionales -->
         <div class="form-actions-row">
           <label class="checkbox-container">
             <input type="checkbox" formControlName="rememberMe" />
-            <span class="checkmark"></span>
-            Recordarme
+            <span class="checkmark" aria-hidden="true"></span>
+            <span>Mantener sesión activa</span>
           </label>
 
-          <a href="#" class="forgot-password" (click)="$event.preventDefault(); onForgotPassword()">
+          <button
+            type="button"
+            class="forgot-password"
+            (click)="onForgotPassword()"
+          >
             ¿Olvidaste tu contraseña?
-          </a>
+          </button>
         </div>
 
         <!-- Botón Submit -->
-        <button type="submit" class="btn-submit" [disabled]="loginForm.invalid">
-          Iniciar sesión
+        <button
+          type="submit"
+          class="btn-submit"
+          [disabled]="loginForm.invalid || isSubmitting()"
+        >
+          @if (isSubmitting()) {
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Verificando acceso...</span>
+          } @else {
+            <span>Ingresar a PlantOps Food</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          }
         </button>
-
       </form>
+
+      <footer class="form-footer">
+        <span>¿Problemas de acceso en planta o sede?</span>
+        <strong>Contacta a TI / Calidad</strong>
+      </footer>
     </div>
-  </div>
+  </main>
 </div>

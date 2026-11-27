@@ -15,6 +15,9 @@ export class LoginPageComponent {
   private router = inject(Router);
   private readonly authCookieService = inject(AuthCookieService);
 
+  isSubmitting = signal(false);
+  authError = signal<string | null>(null);
+
   showPassword = signal<boolean>(false);
 
   loginForm = this.fb.nonNullable.group({
