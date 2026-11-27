@@ -5,7 +5,6 @@ import { AuthCookieService } from '../../services/auth-cookie.service';
 
 @Component({
   selector: 'app-login-page',
-  standalone: true,
   imports: [ReactiveFormsModule],
   templateUrl: './login-page.component.html',
   styleUrl: './login-page.component.css'
@@ -35,16 +34,25 @@ export class LoginPageComponent {
       this.loginForm.markAllAsTouched();
       return;
     }
+
+    this.authError.set(null);
+    this.isSubmitting.set(true);
     const request = this.loginForm.getRawValue();
 
     this.authCookieService.login(request).subscribe({
       next: () => {
+        this.isSubmitting.set(false);
         console.log('Inicio exitoso');
         if (this.authCookieService.isAdmin()) this.router.navigate(['/admin']);
         else this.router.navigate(['/start']);
       },
       error: (error) => {
-        console.error('login-form: ', error);
+        this.isSubmitting.set(false);
+        this.authError.set(
+          error?.error?.message ||
+          error?.message ||
+          'No se pudo iniciar sesión. Verifica tus credenciales.'
+        );
       }
     });
   }
