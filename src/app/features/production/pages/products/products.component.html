@@ -7,6 +7,12 @@
         Conservas enlatadas y bebidas envasadas registradas para producción y trazabilidad.
       </p>
     </div>
+
+    <button type="button" class="btn-create" (click)="openCreateModal()"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">add</span>
+      Crear producto
+    </button>
   </div>
 
   <div class="table-container">
@@ -20,48 +26,69 @@
             <th>Presentacion</th>
             <th>Unidad de medida</th>
             <th>Vida util en dias</th>
+            <th>Estado</th>
             <th class="text-right">Acciones</th>
           </tr>
         </thead>
         <tbody>
           @for (prod of productResource.value(); track prod.id) {
-          <tr>
-            <td class="fw-bold">
-              <span class="code-pill">{{ prod.internalCode }}</span>
-            </td>
-            <td class="prod-name">{{ prod.name }}</td>
-            <td>
-              <span class="category-chip">{{ prod.category }}</span>
-            </td>
-            <td>{{ prod.presentation }}</td>
-            <td>{{ prod.measureUnit}}</td>
-            <td>
-              <span class="shelf-life">{{ prod.daysUsefulLife }} días</span>
-            </td>
-            <td class="text-right actions-cell">
-              <button type="button" class="action-btn"
-                (click)="onViewProduct(prod)" title="Ver detalle">
-                <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
-              </button>
-              <button type="button" class="action-btn"
-                (click)="onEditProduct(prod)" title="Editar producto">
-                <span class="material-symbols-outlined" aria-hidden="true">edit</span>
-              </button>
-            </td>
-          </tr>
+            <tr>
+              <td class="fw-bold">
+                <span class="code-pill">{{ prod.internalCode }}</span>
+              </td>
+              <td class="prod-name">{{ prod.name }}</td>
+              <td>
+                <span class="category-chip">{{ prod.category }}</span>
+              </td>
+              <td>{{ prod.presentation }}</td>
+              <td>{{ prod.measureUnit }}</td>
+              <td>
+                <span class="shelf-life">{{ prod.daysUsefulLife }} días</span>
+              </td>
+              <td>{{ prod.active ? 'Activo' : 'Inactivo' }}</td>
+              <td class="text-right actions-cell">
+                <button
+                  type="button"
+                  class="action-btn"
+                  (click)="onEditProduct(prod)"
+                  title="Editar producto">
+                  <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                </button>
+                <button
+                  type="button"
+                  class="action-btn action-btn--cancel"
+                  (click)="unsubscribeProduct(prod)"
+                  title="Dar de baja producto">
+                  <span class="material-symbols-outlined" aria-hidden="true">cancel</span>
+                </button>
+              </td>
+            </tr>
           } @empty {
-          <tr>
-            <td colspan="7" class="empty-state">
-              <div class="empty-box">
-                <span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>
-                <strong>No tienes productos registrados.</strong>
-                <span>Registra conservas enlatadas o bebidas envasadas para iniciar corridas de lotes.</span>
-              </div>
-            </td>
-          </tr>
+            <tr>
+              <td colspan="8" class="empty-state">
+                <div class="empty-box">
+                  <span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>
+                  <strong>No tienes productos registrados.</strong>
+                  <span>Registra conservas enlatadas o bebidas envasadas para iniciar corridas de lotes.</span>
+                </div>
+              </td>
+            </tr>
           }
         </tbody>
       </table>
     </div>
   </div>
 </div>
+
+<!-- POPUP / MODAL REUTILIZABLE DE FORMULARIO -->
+@if (isFormModalOpen()) {
+  <app-product-form-modal
+    [product]="editingProduct()"
+    (save)="onSaveProduct($event)"
+    (cancel)="closeFormModal()" />
+}
+
+<app-toast
+  [message]="toastMessage()"
+  [type]="toastType()"
+  (close)="dismissToast()" />
