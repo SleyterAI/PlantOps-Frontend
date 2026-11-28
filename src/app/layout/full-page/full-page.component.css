@@ -29,7 +29,7 @@ app-topbar {
 /* área que hace scroll */
 .main-scroll-area {
   flex: 1;
-  overflow-y: hidden; /* scroll VERTICAL solo aquí */
+  overflow-y: auto; /* scroll VERTICAL solo aquí */
   overflow-x: hidden;
   padding: 20px 20px;
   min-height: 0;
