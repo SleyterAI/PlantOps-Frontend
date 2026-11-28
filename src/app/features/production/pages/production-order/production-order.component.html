@@ -1,0 +1,90 @@
+<div class="general-content">
+  <div class="content-header">
+    <div class="header-copy">
+      <span class="header-eyebrow">Operación en planta · Trazabilidad FEFO</span>
+      <h2>Órdenes de producción</h2>
+      <p class="section-desc">
+        Todas las corridas programadas y ejecutadas de conservas enlatadas y bebidas envasadas.
+      </p>
+    </div>
+
+    <button type="button" class="btn-create" (click)="openCreateOrderModal()">
+      <span class="material-symbols-outlined" aria-hidden="true">add</span>
+      Crear orden
+    </button>
+  </div>
+
+  <div class="table-container">
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Codigo de Orden</th>
+            <th>Operador</th>
+            <th>Producto</th>
+            <th>Cantidad planificada</th>
+            <th>Cantidad producida</th>
+            <th>Fecha de producción</th>
+            <th class="text-right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (prod of productionResource.value(); track prod.id) {
+            <tr>
+              <td class="fw-bold">
+                <span class="code-pill">{{ prod.orderCode }}</span>
+              </td>
+              <td class="prod-name">{{ prod.user_username }}</td>
+              <td>
+                <span class="category-chip">{{ prod.product_name }}</span>
+              </td>
+              <td class="qty-planned">{{ prod.plannedQuantity }}</td>
+              <td class="qty-produced">{{ prod.producedQuantity }}</td>
+              <td>
+                <span class="production-date">{{ prod.productionDate }}</span>
+              </td>
+              <td class="text-right actions-cell">
+                <button
+                  type="button"
+                  class="action-btn"
+                  (click)="onEditProductOrder(prod)"
+                  title="Editar orden">
+                  <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                </button>
+                <button
+                  type="button"
+                  class="action-btn action-btn--cancel"
+                  (click)="onCancelProductOrder(prod)"
+                  title="Eliminar orden">
+                  <span class="material-symbols-outlined" aria-hidden="true">cancel</span>
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="empty-state">
+                <div class="empty-box">
+                  <span class="material-symbols-outlined" aria-hidden="true">factory</span>
+                  <strong>No tienes órdenes de producción registradas.</strong>
+                  <span>Crea una orden de producción para registrar cantidades planificadas, producidas y fechas de corrida.</span>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+@if (isOrderModalOpen()) {
+  <app-product-order-form
+    [order]="editingOrder()"
+    (save)="onSaveOrder($event)"
+    (cancel)="closeOrderModal()" />
+}
+
+<app-toast
+  [message]="toastMessage()"
+  [type]="toastType()"
+  (close)="dismissToast()" />
