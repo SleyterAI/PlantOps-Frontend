@@ -32,11 +32,15 @@ export class SidebarComponent {
     avatarInitials: this.authCookieService.getEmail(),
   });
 
-  // Menú adaptado al dominio de SoftDevoluciones (Cliente / Operador)
   private readonly operatorMenu: MenuItem[] = [
     { id: 'inicio', label: 'Inicio', icon: 'home', route: '/start' },
-    { id: 'compras', label: 'Mis compras', icon: 'shopping_bag', route: '/my-orders' },
-    { id: 'devoluciones', label: 'Mis devoluciones', icon: 'assignment_return', route: '/my-returns' },
+    { id: 'dashboard', label: 'Dashboard General', icon: 'dashboard', route: '/dashboard' },
+    { id: 'produc-lotes', label: 'Producción y Lotes', icon: 'assignment_return', route: '/production' },
+    { id: 'invent-fefo', label: 'Inventario / FEFO', icon: 'inventory', route: '/inventory' },
+    { id: 'control-calidad', label: 'Control de Calidad', icon: 'assignment_return', route: '/quality' },
+    { id: 'despach-mapa', label: 'Despachos y Mapa', icon: 'map', route: '/dispatch' },
+    { id: 'reclamaciones', label: 'Reclamaciones', icon: 'assignment_return', route: '/claims' },
+    { id: 'reportesPDF/XLS', label: 'Reportes PDF/XLS', icon: 'report', route: '/reports' },
     { id: 'perfil', label: 'Mi perfil', icon: 'person', route: '/my-perfil' }
   ];
 
