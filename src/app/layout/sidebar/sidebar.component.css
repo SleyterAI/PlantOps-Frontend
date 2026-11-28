@@ -1,5 +1,4 @@
 :host {
-  /* Paleta Institucional PlantOps Food */
   --pf-forest: #263A35;
   --pf-forest-deep: #1b2a26;
   --pf-forest-light: #314943;
@@ -7,6 +6,7 @@
   --pf-cream: #F5F3ED;
   --pf-surface: #FCFBF8;
   --pf-terracotta: #B36A3C;
+  --pf-terracotta-bright: #e3a77f;
   --pf-terracotta-dark: #96542b;
 
   --text-light: var(--pf-cream);
@@ -91,7 +91,7 @@
 }
 
 .brand-name span {
-  color: #e3a77f;
+  color: var(--pf-terracotta-bright);
   font-weight: 600;
 }
 
@@ -168,7 +168,7 @@
 }
 
 /* =========================================
-   MENÚ DE NAVEGACIÓN
+   MENÚ DE NAVEGACIÓN Y SUBMENÚS
    ========================================= */
 .nav-menu {
   flex: 1;
@@ -209,30 +209,41 @@
   gap: 0.25rem;
 }
 
+.nav-group {
+  display: flex;
+  flex-direction: column;
+}
+
 .nav-item {
   position: relative;
   display: flex;
   align-items: center;
   gap: 0.72rem;
+  width: 100%;
   padding: 0.68rem 0.78rem;
   border-radius: var(--radius-md);
   text-decoration: none;
+  font-family: inherit;
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--text-muted);
+  background: transparent;
   border: 1px solid transparent;
+  box-sizing: border-box;
+  cursor: pointer;
+  text-align: left;
   transition:
     background-color 160ms ease,
     color 160ms ease,
     border-color 160ms ease,
-    transform 160ms ease;
+    box-shadow 160ms ease;
 }
 
 .nav-item .material-symbols-outlined {
   font-size: 1.2rem;
   color: #9cb0a6;
   flex-shrink: 0;
-  transition: color 160ms ease;
+  transition: color 160ms ease, transform 200ms var(--ease-ui);
 }
 
 .nav-text {
@@ -252,21 +263,133 @@
 }
 
 .nav-item:focus-visible {
-  outline: 2px solid #e3a77f;
+  outline: 2px solid var(--pf-terracotta-bright);
   outline-offset: 2px;
 }
 
-/* Estado activo con acento terracota institucional */
+/* Botón padre cuando el submenú está abierto (sin seleccionar hijo aún) */
+.nav-parent[aria-expanded='true'] {
+  color: var(--pf-cream);
+  background-color: rgba(108, 129, 119, 0.16);
+  border-color: rgba(108, 129, 119, 0.34);
+}
+
+.nav-parent[aria-expanded='true'] > .material-symbols-outlined:first-child {
+  color: var(--pf-cream);
+}
+
+/* Ítem directo activo O padre con una ruta hija activa */
 .nav-item.active {
   color: var(--pf-cream);
   font-weight: 600;
-  background: linear-gradient(90deg, rgba(179, 106, 60, 0.26) 0%, rgba(179, 106, 60, 0.1) 100%);
-  border-color: rgba(179, 106, 60, 0.5);
+  background: linear-gradient(90deg, rgba(179, 106, 60, 0.25) 0%, rgba(179, 106, 60, 0.09) 100%);
+  border-color: rgba(179, 106, 60, 0.48);
   box-shadow: inset 3px 0 0 var(--pf-terracotta);
 }
 
-.nav-item.active .material-symbols-outlined {
-  color: #e3a77f;
+.nav-item.active > .material-symbols-outlined:first-child {
+  color: var(--pf-terracotta-bright);
+}
+
+/* Flecha indicadora de submenú */
+.chevron-icon {
+  font-size: 1.15rem !important;
+  color: var(--text-subtle);
+  transition: transform 220ms var(--ease-ui), color 160ms ease !important;
+}
+
+.chevron-icon.rotated {
+  transform: rotate(180deg);
+  color: var(--pf-terracotta-bright);
+}
+
+/* Lista desplegable de submenú */
+.sub-menu {
+  position: relative;
+  margin: 0.25rem 0 0.35rem 0.65rem !important; /* antes 1.35rem */
+  padding: 0.2rem 0 0.2rem 0.5rem !important;   /* antes 0.75rem */
+  border-left: 1.5px solid rgba(108, 129, 119, 0.35);
+  gap: 0.2rem !important;
+  animation: submenuReveal 200ms var(--ease-ui) both;
+}
+
+@keyframes submenuReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sub-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.55rem; /* un poco más compacto a los lados para que no se desborde a la derecha */
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-size: 0.825rem;
+  font-weight: 400;
+  color: #aebcb5;
+  background-color: transparent;
+  border: 1px solid transparent;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease,
+    transform 120ms ease;
+}
+
+.sub-nav-item:hover {
+  color: var(--pf-cream);
+  background-color: rgba(245, 243, 237, 0.06);
+}
+
+.sub-nav-item:focus-visible {
+  outline: 2px solid var(--pf-terracotta-bright);
+  outline-offset: 2px;
+}
+
+.sub-icon {
+  font-size: 1rem;
+  color: #8ea399;
+  flex-shrink: 0;
+  transition: color 150ms ease;
+}
+
+.sub-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: rgba(174, 188, 181, 0.55);
+  flex-shrink: 0;
+  transition: background-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.sub-nav-item:hover .sub-dot {
+  background-color: var(--pf-cream);
+  transform: scale(1.15);
+}
+
+/* Opción hija SELECCIONADA / ACTIVA (cuando el usuario hizo clic y está en esa ruta) */
+.sub-nav-item.sub-active {
+  color: var(--pf-cream);
+  font-weight: 500;
+  background-color: rgba(179, 106, 60, 0.22);
+  border-color: rgba(179, 106, 60, 0.45);
+}
+
+.sub-nav-item.sub-active .sub-icon {
+  color: var(--pf-terracotta-bright);
+}
+
+.sub-nav-item.sub-active .sub-dot {
+  background-color: var(--pf-terracotta-bright);
+  box-shadow: 0 0 0 3px rgba(179, 106, 60, 0.28);
+  transform: scale(1.2);
 }
 
 /* =========================================
@@ -341,7 +464,6 @@
   flex-shrink: 0;
 }
 
-/* Menú flotante superior */
 .user-menu-dropdown {
   position: absolute;
   bottom: calc(100% + 0.55rem);

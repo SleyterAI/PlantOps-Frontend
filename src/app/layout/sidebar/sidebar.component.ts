@@ -3,13 +3,7 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { InitialsPipe } from '../../core/pipes/initials.pipe';
 import { SidebarMenuService } from '../services/sibear-menu.service';
 import { AuthCookieService } from '../../features/user/services/auth-cookie.service';
-
-interface MenuItem {
-  id: string;
-  label: string;
-  icon: string;
-  route: string;
-}
+import { MenuItem } from './sidebar.interface';
 
 @Component({
   selector: 'app-sidebar',
@@ -21,10 +15,13 @@ interface MenuItem {
 export class SidebarComponent {
   private readonly authCookieService = inject(AuthCookieService);
   private readonly sidebarState = inject(SidebarMenuService);
-  private router = inject(Router);
+  private readonly router = inject(Router);
 
   isUserMenuOpen = signal<boolean>(false);
   isMobileMenuOpen = this.sidebarState.isMobileMenuOpen;
+
+  // Controla qué ítem con submenú está abierto (por defecto 'produc-lotes' si está activo)
+  expandedMenuId = signal<string | null>('produc-lotes');
 
   user = signal({
     name: this.authCookieService.getEmail(),
@@ -35,25 +32,65 @@ export class SidebarComponent {
   private readonly operatorMenu: MenuItem[] = [
     { id: 'inicio', label: 'Inicio', icon: 'home', route: '/start' },
     { id: 'dashboard', label: 'Dashboard General', icon: 'dashboard', route: '/dashboard' },
-    { id: 'produc-lotes', label: 'Producción y Lotes', icon: 'assignment_return', route: '/production' },
+    { id: 'produc-lotes', label: 'Producción y Lotes', icon: 'precision_manufacturing',
+      children: [
+        {
+          id: 'sub-lotes',
+          label: 'Lotes',
+          icon: 'qr_code_2',
+          route: '/batchs',
+          queryParams: { tab: 'lotes' },
+        },
+        {
+          id: 'sub-ordenes',
+          label: 'Ordenes de Producción',
+          icon: 'factory',
+          route: '/production-orders',
+          queryParams: { tab: 'ordenes' },
+        },
+        {
+          id: 'sub-productos',
+          label: 'Productos',
+          icon: 'inventory_2',
+          route: '/products',
+          queryParams: { tab: 'productos' },
+        },
+      ],
+    },
     { id: 'invent-fefo', label: 'Inventario / FEFO', icon: 'inventory', route: '/inventory' },
-    { id: 'control-calidad', label: 'Control de Calidad', icon: 'assignment_return', route: '/quality' },
+    { id: 'control-calidad', label: 'Control de Calidad', icon: 'verified', route: '/quality' },
     { id: 'despach-mapa', label: 'Despachos y Mapa', icon: 'map', route: '/dispatch' },
-    { id: 'reclamaciones', label: 'Reclamaciones', icon: 'assignment_return', route: '/claims' },
-    { id: 'reportesPDF/XLS', label: 'Reportes PDF/XLS', icon: 'report', route: '/reports' },
-    { id: 'perfil', label: 'Mi perfil', icon: 'person', route: '/my-perfil' }
+    { id: 'reclamaciones', label: 'Reclamaciones', icon: 'support_agent', route: '/claims' },
+    { id: 'reportesPDF/XLS', label: 'Reportes PDF/XLS', icon: 'assessment', route: '/reports' },
+    { id: 'perfil', label: 'Mi perfil', icon: 'person', route: '/my-perfil' },
   ];
 
   private readonly adminMenu: MenuItem[] = [
     { id: 'devoluciones-admin', label: 'Devoluciones', icon: 'sync_alt', route: '/admin/returns' },
     { id: 'compras-admin', label: 'Compras', icon: 'receipt_long', route: '/admin/orders' },
-    { id: 'gestion', label: 'Usuarios', icon: 'person', route: '/admin/users' }
+    { id: 'gestion', label: 'Usuarios', icon: 'group', route: '/admin/users' },
   ];
 
   gestionMenu = computed(() => {
     const isAdmin = this.authCookieService.isAdmin();
     return isAdmin ? this.adminMenu : this.operatorMenu;
   });
+
+  toggleSubmenu(menuId: string) {
+    this.expandedMenuId.update(current => (current === menuId ? null : menuId));
+  }
+
+  isSubmenuOpen(menuId: string): boolean {
+    return this.expandedMenuId() === menuId || this.isParentRouteActive(menuId);
+  }
+
+  // Mantiene visualmente marcado el padre si el usuario está en /production
+  isParentRouteActive(menuId: string): boolean {
+    if (menuId === 'produc-lotes') {
+      return this.router.url.startsWith('/production');
+    }
+    return false;
+  }
 
   toggleUserMenu() {
     this.isUserMenuOpen.update(open => !open);
