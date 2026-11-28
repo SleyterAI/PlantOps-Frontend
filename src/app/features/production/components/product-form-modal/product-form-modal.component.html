@@ -1,0 +1,55 @@
+<div class="modal-backdrop" (click)="cancel.emit()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <span class="modal-eyebrow">{{ isEditMode() ? 'Actualizar registro' : 'Nuevo registro' }}</span>
+        <h3>{{ isEditMode() ? 'Editar producto' : 'Crear producto' }}</h3>
+      </div>
+      <button type="button" class="icon-close" (click)="cancel.emit()" aria-label="Cerrar modal">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="modal-form">
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="name">Nombre</label>
+          <input id="name" type="text" formControlName="name" placeholder="Ej. Filete de atún en aceite" />
+        </div>
+
+        <div class="field">
+          <label for="category">Categoría</label>
+          <input id="category" type="text" formControlName="category" placeholder="Ej. Conservas" />
+        </div>
+
+        <div class="field">
+          <label for="presentation">Presentación</label>
+          <input id="presentation" type="text" formControlName="presentation" placeholder="Ej. Lata 170g" />
+        </div>
+
+        <div class="field">
+          <label for="measureUnit">Unidad de medida</label>
+          <input id="measureUnit" type="text" formControlName="measureUnit" placeholder="Ej. Caja x 24" />
+        </div>
+
+        <div class="field">
+          <label for="daysUsefulLife">Vida útil en días</label>
+          <input id="daysUsefulLife" type="number" formControlName="daysUsefulLife" placeholder="Ej. 365" />
+        </div>
+      </div>
+
+      <label class="checkbox-field">
+        <input type="checkbox" formControlName="active" />
+        <span>Producto activo en catálogo</span>
+      </label>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" (click)="cancel.emit()">Cancelar</button>
+        <button type="submit" class="btn-save">
+          {{ isEditMode() ? 'Guardar cambios' : 'Guardar producto' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
