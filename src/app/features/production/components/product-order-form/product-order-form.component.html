@@ -1,0 +1,75 @@
+<div class="modal-backdrop" (click)="cancel.emit()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <span class="modal-eyebrow">
+          {{ isEditMode() ? 'Actualizar corrida' : 'Nueva corrida en planta' }}
+        </span>
+        <h3>{{ isEditMode() ? 'Editar orden de producción' : 'Crear orden de producción' }}</h3>
+      </div>
+      <button type="button" class="icon-close" (click)="cancel.emit()" aria-label="Cerrar modal">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="modal-form" novalidate>
+      <div class="form-grid">
+        <div class="field field--full">
+          <label for="productId">Producto</label>
+          <select id="productId" formControlName="productId" [class.input-error]="hasError('productId')">
+            <option [ngValue]="null">Seleccione un producto</option>
+            @for (product of productResource.value() ?? []; track product.id) {
+            <option [ngValue]="product.id">
+              {{ product.name }}
+            </option>
+            }
+          </select>
+          @if (hasError('productId', 'required')) {
+          <span class="error-msg">Debes seleccionar un producto.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="plannedQuantity">Cantidad planificada</label>
+          <input id="plannedQuantity" type="number" min="1" formControlName="plannedQuantity"
+            [class.input-error]="hasError('plannedQuantity')" placeholder="Ej. 500" />
+          @if (hasError('plannedQuantity', 'required')) {
+          <span class="error-msg">Ingresa la cantidad planificada.</span>
+          } @else if (hasError('plannedQuantity', 'min')) {
+          <span class="error-msg">Debe ser mayor a 0.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="producedQuantity">Cantidad producida</label>
+          <input id="producedQuantity" type="number" min="0" formControlName="producedQuantity"
+            [class.input-error]="hasError('producedQuantity')" placeholder="Ej. 480" />
+          @if (hasError('producedQuantity', 'required')) {
+          <span class="error-msg">Ingresa la cantidad producida.</span>
+          } @else if (hasError('producedQuantity', 'min')) {
+          <span class="error-msg">No puede ser menor a 0.</span>
+          }
+        </div>
+
+        <div class="field field--full">
+          <label for="productionDate">Fecha de producción</label>
+          <input id="productionDate" type="date" [max]="maxDate" formControlName="productionDate"
+            [class.input-error]="hasError('productionDate')" />
+          @if (hasError('productionDate', 'required')) {
+          <span class="error-msg">La fecha de producción es obligatoria.</span>
+          } @else if (hasError('productionDate', 'futureDate')) {
+          <span class="error-msg">Solo se permite la fecha actual o una fecha pasada; no se admiten fechas
+            futuras.</span>
+          }
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" (click)="cancel.emit()">Cancelar</button>
+        <button type="submit" class="btn-save">
+          {{ isEditMode() ? 'Guardar cambios' : 'Guardar orden' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
