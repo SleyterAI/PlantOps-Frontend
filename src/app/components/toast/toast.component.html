@@ -1,9 +1,20 @@
-<div class="success-overlay">
-  <div class="success-popup">
-    <div class="check-circle">
-      ✓
+@if (message()) {
+<div class="toast-container" role="status" aria-live="polite">
+  <div class="toast-card" [class.toast-card--warn]="type() === 'unsubscribe'">
+    <span class="material-symbols-outlined toast-icon" aria-hidden="true">
+      {{ type() === 'unsubscribe' ? 'block' : 'check_circle' }}
+    </span>
+
+    <div class="toast-body">
+      <strong class="toast-title">
+        {{ title() ?? (type() === 'unsubscribe' ? 'Baja registrada' : 'Operación exitosa') }}
+      </strong>
+      <span class="toast-message">{{ message() }}</span>
     </div>
-    <h3>{{ title() }}</h3>
-    <p>{{ message() }}</p>
+
+    <button type="button" class="toast-close" (click)="close.emit()" aria-label="Cerrar notificación">
+      <span class="material-symbols-outlined" aria-hidden="true">close</span>
+    </button>
   </div>
 </div>
+}

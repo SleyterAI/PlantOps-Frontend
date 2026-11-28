@@ -1,4 +1,6 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
+
+export type ToastType = 'success' | 'unsubscribe';
 
 @Component({
   selector: 'app-toast',
@@ -7,6 +9,8 @@ import { Component, input } from '@angular/core';
   styleUrl: './toast.component.css',
 })
 export class ToastComponent {
-  title = input();
-  message = input();
+  message = input<string | null>(null);
+  type = input<ToastType>('success');
+  title = input<string | null>(null);
+  close = output<void>();
 }
