@@ -1,0 +1,122 @@
+<div class="general-content">
+  <div class="content-header">
+    <div class="header-copy">
+      <span class="header-eyebrow">Control de calidad · Trazabilidad FEFO</span>
+      <h2>Inspecciones de calidad</h2>
+      <p class="section-desc">
+        Evaluaciones sanitarias, evidencias fotográficas y dictámenes por lote en planta.
+      </p>
+    </div>
+
+    <button type="button" class="btn-create" (click)="openCreateModal()">
+      <span class="material-symbols-outlined" aria-hidden="true">add</span>
+      Nueva inspección
+    </button>
+  </div>
+
+  <div class="table-container">
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Codigo de Lote</th>
+            <th>Nombre de usuario</th>
+            <th>Fecha de inspeccion</th>
+            <th>Resultado</th>
+            <th>Evidencia Fotografica</th>
+            <th>Observaciones</th>
+            <th class="text-right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (insp of inspectionsResource.value(); track insp.id) {
+            <tr>
+              <td class="fw-bold">
+                <span class="code-pill">{{ insp.batchCode }}</span>
+              </td>
+              <td class="prod-name">{{ insp.userName }}</td>
+              <td>
+                <span class="date-chip">{{ insp.inspectionDate }}</span>
+              </td>
+              <td>
+                <span class="status-badge" [class]="getResultClass(insp.result)">
+                  {{ insp.result }}
+                </span>
+              </td>
+              <td>
+                @if (insp.urlEvidence) {
+                  <button
+                    type="button"
+                    class="evidence-btn"
+                    (click)="onViewEvidence(insp)">
+                    <span class="material-symbols-outlined" aria-hidden="true">image</span>
+                    Ver
+                  </button>
+                } @else {
+                  <span class="muted-text">Sin evidencia</span>
+                }
+              </td>
+              <td>
+                <span class="obs-text">{{ insp.observations || 'Sin observaciones' }}</span>
+              </td>
+              <td class="text-right actions-cell">
+                <button
+                  type="button"
+                  class="action-btn"
+                  (click)="onEditInspection(insp)"
+                  title="Editar inspección">
+                  <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                </button>
+                <button
+                  type="button"
+                  class="action-btn action-btn--cancel"
+                  (click)="onDelete(insp)"
+                  title="Eliminar inspección">
+                  <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="empty-state">
+                <div class="empty-box">
+                  <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+                  <strong>No tienes inspecciones de calidad registradas.</strong>
+                  <span>Registra una inspección para asociar resultados, observaciones y evidencias a un lote.</span>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+@if (isFormModalOpen()) {
+  <app-inspection-form-modal
+    [inspection]="editingInspection()"
+    (save)="onSaveInspection($event)"
+    (cancel)="closeFormModal()" />
+}
+
+@if (previewImageUrl()) {
+  <div class="modal-backdrop" (click)="closeEvidenceModal()">
+    <div class="evidence-dialog" (click)="$event.stopPropagation()">
+      <div class="evidence-header">
+        <h4>Evidencia fotográfica</h4>
+        <button type="button" class="icon-close" (click)="closeEvidenceModal()" aria-label="Cerrar evidencia">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="evidence-body">
+        <img [src]="previewImageUrl()!" alt="Evidencia fotográfica de inspección" />
+      </div>
+    </div>
+  </div>
+}
+
+<app-toast
+  [message]="toastMessage()"
+  [type]="toastType()"
+  (close)="dismissToast()" />
