@@ -1,0 +1,100 @@
+<div class="general-content">
+  <div class="content-header">
+    <div class="header-copy">
+      <span class="header-eyebrow">Sedes y almacenes · Trazabilidad FEFO</span>
+      <h2>Locaciones</h2>
+      <p class="section-desc">
+        Sedes y almacenes activos registrados para recepción, almacenamiento y distribución.
+      </p>
+    </div>
+
+    <button type="button" class="btn-create" (click)="openCreateModal()">
+      <span class="material-symbols-outlined" aria-hidden="true">add</span>
+      Crear locación
+    </button>
+  </div>
+
+  <div class="table-container">
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Locacion Codigo</th>
+            <th>Nombre</th>
+            <th>Direccion</th>
+            <th>Latitud</th>
+            <th>Longitud</th>
+            <th>Responsable</th>
+            <th>Tipo</th>
+            <th>Estado</th>
+            <th class="text-right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (loc of locationsResource.value(); track loc.id) {
+            <tr>
+              <td class="fw-bold">
+                <span class="code-pill">{{ loc.locationCode }}</span>
+              </td>
+              <td class="prod-name">{{ loc.name }}</td>
+              <td>
+                <span class="address-text">{{ loc.address }}</span>
+              </td>
+              <td class="coord-cell">{{ loc.latitude }}</td>
+              <td class="coord-cell">{{ loc.longitude }}</td>
+              <td>
+                <span class="responsible-chip">{{ loc.responsible }}</span>
+              </td>
+              <td>
+                <span class="type-badge">{{ loc.type }}</span>
+              </td>
+              <td>
+                <span class="status-pill" [class.status-pill--inactive]="!loc.active">
+                  {{ loc.active ? 'Activo' : 'Inactivo' }}
+                </span>
+              </td>
+              <td class="text-right actions-cell">
+                <button
+                  type="button"
+                  class="action-btn"
+                  (click)="onEditLocation(loc)"
+                  title="Editar locación">
+                  <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                </button>
+                <button
+                  type="button"
+                  class="action-btn action-btn--cancel"
+                  (click)="subscription(loc)"
+                  title="Dar de baja locación">
+                  <span class="material-symbols-outlined" aria-hidden="true">cancel</span>
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="9" class="empty-state">
+                <div class="empty-box">
+                  <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+                  <strong>No tienes locaciones registradas.</strong>
+                  <span>Crea una sede o almacén para gestionar ubicaciones y despachos.</span>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+@if (isFormModalOpen()) {
+  <app-location-form-modal
+    [location]="editingLocation()"
+    (save)="onSaveLocation($event)"
+    (cancel)="closeFormModal()" />
+}
+
+<app-toast
+  [message]="toastMessage()"
+  [type]="toastType()"
+  (close)="dismissToast()" />
