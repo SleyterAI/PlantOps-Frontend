@@ -1,0 +1,29 @@
+export enum QualityStatus{
+  PENDIENTE = 'PENDIENTE',
+  APROBADO = 'APROBADO',
+  RETENIDO = 'RETENIDO',
+  RECHAZADO = 'RECHAZADO'
+}
+
+export interface QualityInspectionRequest {
+  batchId: number;
+  userId: number;
+  result: QualityStatus;
+  observations?: string;
+  file: File;
+}
+
+export interface QualityInspectionResponse {
+  id: number;
+  batchCode: string;
+  userName: string;
+  inspectionDate: string;
+  result: QualityStatus;
+  urlEvidence: string | null;
+  observations: string | null;
+}
+
+export interface ErrorResponse {
+  status: number;
+  message: string;
+}
