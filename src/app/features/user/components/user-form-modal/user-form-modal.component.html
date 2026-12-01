@@ -1,0 +1,65 @@
+<div class="modal-backdrop" (click)="cancel.emit()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <span class="modal-eyebrow">Gestión de accesos · Planta</span>
+        <h3>Registrar usuario</h3>
+      </div>
+      <button type="button" class="icon-close" (click)="cancel.emit()" aria-label="Cerrar modal">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="modal-form" novalidate>
+      <div class="form-grid">
+        <div class="field field--full">
+          <label for="username">Usuario</label>
+          <input
+            id="username"
+            type="text"
+            formControlName="username"
+            [class.input-error]="hasError('username')"
+            placeholder="Ej. operario_planta1" />
+          @if (hasError('username', 'required')) {
+            <span class="error-msg">El nombre de usuario es obligatorio.</span>
+          }
+        </div>
+
+        <div class="field field--full">
+          <label for="email">Correo electrónico</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            [class.input-error]="hasError('email')"
+            placeholder="Ej. operario@plantops.com" />
+          @if (hasError('email', 'required')) {
+            <span class="error-msg">El correo electrónico es obligatorio.</span>
+          } @else if (hasError('email', 'email')) {
+            <span class="error-msg">Ingresa un correo electrónico válido.</span>
+          }
+        </div>
+
+        <div class="field field--full">
+          <label for="password">Contraseña</label>
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            [class.input-error]="hasError('password')"
+            placeholder="Mínimo 6 caracteres" />
+          @if (hasError('password', 'required')) {
+            <span class="error-msg">La contraseña es obligatoria.</span>
+          } @else if (hasError('password', 'minlength')) {
+            <span class="error-msg">Debe tener al menos 6 caracteres.</span>
+          }
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" (click)="cancel.emit()">Cancelar</button>
+        <button type="submit" class="btn-save">Guardar usuario</button>
+      </div>
+    </form>
+  </div>
+</div>
