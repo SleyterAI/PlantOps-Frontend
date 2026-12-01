@@ -1,0 +1,113 @@
+<div class="modal-backdrop" (click)="cancel.emit()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <span class="modal-eyebrow">
+          {{ isEditMode() ? 'Actualizar ubicación' : 'Nueva ubicación' }}
+        </span>
+        <h3>{{ isEditMode() ? 'Editar locación' : 'Crear locación' }}</h3>
+      </div>
+      <button type="button" class="icon-close" (click)="cancel.emit()" aria-label="Cerrar modal">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="modal-form" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="name">Nombre</label>
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            [class.input-error]="hasError('name')"
+            placeholder="Ej. Planta Central Rímac" />
+          @if (hasError('name', 'required')) {
+            <span class="error-msg">El nombre es obligatorio.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="type">Tipo</label>
+          <select
+            id="type"
+            formControlName="type"
+            [class.input-error]="hasError('type')">
+            <option [ngValue]="null">Seleccione un tipo</option>
+            @for (locType of locationTypes; track locType.value) {
+              <option [ngValue]="locType.value">{{ locType.label }}</option>
+            }
+          </select>
+          @if (hasError('type', 'required')) {
+            <span class="error-msg">Selecciona el tipo de locación.</span>
+          }
+        </div>
+
+        <div class="field field--full">
+          <label for="address">Dirección</label>
+          <input
+            id="address"
+            type="text"
+            formControlName="address"
+            [class.input-error]="hasError('address')"
+            placeholder="Ej. Av. Principal 450, Lima" />
+          @if (hasError('address', 'required')) {
+            <span class="error-msg">La dirección es obligatoria.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="latitude">Latitud</label>
+          <input
+            id="latitude"
+            type="number"
+            step="any"
+            formControlName="latitude"
+            [class.input-error]="hasError('latitude')"
+            placeholder="Ej. -12.0254" />
+          @if (hasError('latitude', 'required')) {
+            <span class="error-msg">Ingresa la latitud.</span>
+          } @else if (hasError('latitude', 'min') || hasError('latitude', 'max')) {
+            <span class="error-msg">Debe estar entre -90 y 90.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="longitude">Longitud</label>
+          <input
+            id="longitude"
+            type="number"
+            step="any"
+            formControlName="longitude"
+            [class.input-error]="hasError('longitude')"
+            placeholder="Ej. -77.0321" />
+          @if (hasError('longitude', 'required')) {
+            <span class="error-msg">Ingresa la longitud.</span>
+          } @else if (hasError('longitude', 'min') || hasError('longitude', 'max')) {
+            <span class="error-msg">Debe estar entre -180 y 180.</span>
+          }
+        </div>
+
+        <div class="field field--full">
+          <label for="responsible">Responsable</label>
+          <input
+            id="responsible"
+            type="text"
+            formControlName="responsible"
+            [class.input-error]="hasError('responsible')"
+            placeholder="Ej. Carlos Mendoza" />
+          @if (hasError('responsible', 'required')) {
+            <span class="error-msg">El responsable es obligatorio.</span>
+          }
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" (click)="cancel.emit()">Cancelar</button>
+        <button type="submit" class="btn-save">
+          {{ isEditMode() ? 'Guardar cambios' : 'Guardar locación' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
