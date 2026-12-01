@@ -1,0 +1,43 @@
+<div class="modal-backdrop" (click)="cancel.emit()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <span class="modal-eyebrow">Permisos del sistema</span>
+        <h3>Actualizar rol de usuario</h3>
+      </div>
+      <button type="button" class="icon-close" (click)="cancel.emit()" aria-label="Cerrar modal">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="modal-form" novalidate>
+      @if (user(); as currentUser) {
+        <div class="user-summary">
+          <strong>{{ currentUser.username }}</strong>
+          <span>{{ currentUser.email }}</span>
+        </div>
+      }
+
+      <div class="field">
+        <label for="role">Rol asignado</label>
+        <select
+          id="role"
+          formControlName="role"
+          [class.input-error]="submitted() && form.controls.role.invalid">
+          <option [ngValue]="null">Seleccione un rol</option>
+          @for (roleOption of roles; track roleOption) {
+            <option [ngValue]="roleOption">{{ roleOption }}</option>
+          }
+        </select>
+        @if (submitted() && form.controls.role.hasError('required')) {
+          <span class="error-msg">Selecciona un rol para continuar.</span>
+        }
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" (click)="cancel.emit()">Cancelar</button>
+        <button type="submit" class="btn-save">Actualizar rol</button>
+      </div>
+    </form>
+  </div>
+</div>
