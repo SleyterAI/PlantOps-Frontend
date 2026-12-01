@@ -1,0 +1,82 @@
+<div class="modal-backdrop" (click)="cancel.emit()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <span class="modal-eyebrow">
+          {{ isEditMode() ? 'Actualizar registro de calidad' : 'Control de calidad · FEFO' }}
+        </span>
+        <h3>{{ isEditMode() ? 'Editar inspección de calidad' : 'Nueva inspección de calidad' }}</h3>
+      </div>
+      <button type="button" class="icon-close" (click)="cancel.emit()" aria-label="Cerrar modal">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="modal-form" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="batchId">Lote</label>
+          <select
+            id="batchId"
+            formControlName="batchId"
+            [class.input-error]="hasError('batchId')">
+            <option [ngValue]="null">Seleccione un lote</option>
+            @for (batch of batchesResource.value() ?? []; track batch.id) {
+              <option [ngValue]="batch.id">{{ batch.batchCode }}</option>
+            }
+          </select>
+          @if (hasError('batchId', 'required')) {
+            <span class="error-msg">Debes seleccionar un lote.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="result">Resultado</label>
+          <select
+            id="result"
+            formControlName="result"
+            [class.input-error]="hasError('result')">
+            @for (status of statusOptions; track status) {
+              <option [ngValue]="status">{{ status }}</option>
+            }
+          </select>
+          @if (hasError('result', 'required')) {
+            <span class="error-msg">Selecciona un resultado.</span>
+          }
+        </div>
+
+        <div class="field field--full">
+          <label for="evidenceFile">Evidencia fotográfica</label>
+          <input
+            id="evidenceFile"
+            type="file"
+            accept="image/*"
+            (change)="onFileSelected($event)"
+            [class.input-error]="submitted() && !!fileError()" />
+          @if (selectedFile()) {
+            <span class="file-hint">Archivo seleccionado: {{ selectedFile()!.name }}</span>
+          }
+          @if (fileError()) {
+            <span class="error-msg">{{ fileError() }}</span>
+          }
+        </div>
+
+        <div class="field field--full">
+          <label for="observations">Observaciones</label>
+          <textarea
+            id="observations"
+            rows="3"
+            formControlName="observations"
+            placeholder="Detalles de sellado, temperatura, envase o incidencias..."></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" (click)="cancel.emit()">Cancelar</button>
+        <button type="submit" class="btn-save">
+          {{ isEditMode() ? 'Guardar cambios' : 'Guardar inspección' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
