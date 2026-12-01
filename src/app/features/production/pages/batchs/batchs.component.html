@@ -1,0 +1,56 @@
+<div class="general-content">
+  <div class="content-header">
+    <div class="header-copy">
+      <span class="header-eyebrow">Trazabilidad de lotes · Criterio FEFO</span>
+      <h2>Lotes</h2>
+      <p class="section-desc">
+        Control de lotes generados en planta, fechas de vencimiento y estado de inspección de calidad.
+      </p>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Lote codigo</th>
+            <th>Nombre del producto</th>
+            <th>Cantidad inicial</th>
+            <th>Fecha de produccion</th>
+            <th>Fecha de expiracion</th>
+            <th>Inspeccion de calidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (batch of batchesResource.value(); track batch.id) {
+            <tr>
+              <td class="fw-bold">
+                <span class="code-pill">{{ batch.batchCode }}</span>
+              </td>
+              <td class="prod-name">{{ batch.productName }}</td>
+              <td>
+                <span class="qty-pill">{{ batch.initialQuantity }}</span>
+              </td>
+              <td class="date-cell">{{ batch.manufactureDate }}</td>
+              <td class="date-cell date-cell--expiry">{{ batch.expirationDate }}</td>
+              <td>
+                <span class="quality-badge">{{ batch.qualityStatus }}</span>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="empty-state">
+                <div class="empty-box">
+                  <span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span>
+                  <strong>No tienes lotes registrados.</strong>
+                  <span>Registra corridas de producción para generar lotes con trazabilidad FEFO.</span>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
