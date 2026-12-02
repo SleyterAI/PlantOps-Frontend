@@ -1,0 +1,68 @@
+<div class="modal-backdrop" (click)="cancel.emit()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <span class="modal-eyebrow">Logística y distribución · FEFO</span>
+        <h3>Nuevo despacho</h3>
+      </div>
+      <button type="button" class="icon-close" (click)="cancel.emit()" aria-label="Cerrar modal">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="modal-form" novalidate>
+      <div class="form-grid">
+        <div class="field field--full">
+          <label for="qualityInspectionId">Inspección de calidad (Lote)</label>
+          <select
+            id="qualityInspectionId"
+            formControlName="qualityInspectionId"
+            [class.input-error]="hasError('qualityInspectionId')">
+            <option [ngValue]="null">Seleccione una inspección</option>
+            @for (insp of inspectionsResource.value() ?? []; track insp.id) {
+              <option [ngValue]="insp.id">
+                {{ insp.batchCode }} — {{ insp.result }}
+              </option>
+            }
+          </select>
+          @if (hasError('qualityInspectionId', 'required')) {
+            <span class="error-msg">Debes seleccionar una inspección de calidad.</span>
+          }
+        </div>
+
+        <div class="field field--full">
+          <label for="destinationHqId">Destino (Sede / Almacén)</label>
+          <select
+            id="destinationHqId"
+            formControlName="destinationHqId"
+            [class.input-error]="hasError('destinationHqId')">
+            <option [ngValue]="null">Seleccione un destino</option>
+            @for (loc of locationsResource.value() ?? []; track loc.id) {
+              <option [ngValue]="loc.id">{{ loc.name }}</option>
+            }
+          </select>
+          @if (hasError('destinationHqId', 'required')) {
+            <span class="error-msg">Debes seleccionar un destino.</span>
+          }
+        </div>
+
+        <div class="field field--full">
+          <label for="estimatedArrivalDate">Fecha estimada de llegada</label>
+          <input
+            id="estimatedArrivalDate"
+            type="datetime-local"
+            formControlName="estimatedArrivalDate"
+            [class.input-error]="hasError('estimatedArrivalDate')" />
+          @if (hasError('estimatedArrivalDate', 'required')) {
+            <span class="error-msg">La fecha estimada de llegada es obligatoria.</span>
+          }
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" (click)="cancel.emit()">Cancelar</button>
+        <button type="submit" class="btn-save">Registrar despacho</button>
+      </div>
+    </form>
+  </div>
+</div>
