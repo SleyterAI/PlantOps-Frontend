@@ -1,34 +1,35 @@
-import { HttpClient } from "@angular/common/http";
-import { inject, Injectable } from "@angular/core";
-import { environment } from "../../../environments/environment";
-import { Observable } from "rxjs";
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
-import { UsuarioRequest, UsuarioResponse } from "../models/usuario.interface";
+import { UserRequest,UserResponse,Role,RoleRequest,RolNMessageResponse,MessageResponse, } from '../models/user.interface';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class UserService {
-  private http = inject(HttpClient);
-  private apiUrl = `${environment.apiUrl}/user`;
+  private readonly http = inject(HttpClient);
+  private readonly apiUrl = `${environment.apiUrl}/user`;
 
-  createUser(request: UsuarioRequest): Observable<UsuarioRequest> {
-    return this.http.post<UsuarioRequest>(`${this.apiUrl}/register`, request);
+  // REGISTRAR USUARIO
+  createUser(request: UserRequest): Observable<MessageResponse> {
+    return this.http.post<MessageResponse>(`${this.apiUrl}/register`,request);
   }
 
-  getAllUser(): Observable<UsuarioResponse[]> {
-    return this.http.get<UsuarioResponse[]>(this.apiUrl);
+  // OBTENER TODOS LOS USUARIOS
+  getAllUser(): Observable<UserResponse[]> {
+    return this.http.get<UserResponse[]>(this.apiUrl);
   }
 
-  promoverAdmin(id: number, role: String): Observable<UsuarioRequest> {
-      return this.http.patch<UsuarioRequest>(`${this.apiUrl}/${id}/role`, { role });
-    }
-
-  deleteUser(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  // ACTUALIZAR ROL
+  updateRole(id: number, role: Role): Observable<RolNMessageResponse> {
+    const request: RoleRequest = { role };
+    return this.http.patch<RolNMessageResponse>(`${this.apiUrl}/${id}/role`,request );
   }
 
-  getUserIdByEmail(): Observable<number>{
-    return this.http.get<number>(`${this.apiUrl}/id`);
+  // ELIMINAR USUARIO
+  deleteUser(id: number): Observable<MessageResponse> {
+    return this.http.delete<MessageResponse>(`${this.apiUrl}/${id}`);
   }
 }
