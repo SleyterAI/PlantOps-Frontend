@@ -1,7 +1,7 @@
 import { Component, inject, OnDestroy, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ProductService } from '../../services/product.service';
-import { ProductRequest, ProductResponse } from '../../models/product.interface';
+import { ProductRequest, ProductResponse, StatusRequest } from '../../models/product.interface';
 import { ProductFormModalComponent } from '../../components/product-form-modal/product-form-modal.component';
 import { ToastComponent, ToastType } from '../../../../components/toast/toast.component';
 
@@ -76,14 +76,27 @@ export class ProductsComponent implements OnDestroy {
 
 
   unsubscribeProduct(prod: ProductResponse): void {
-    this.productService.delete(prod.id).subscribe({
+    const newActive = !prod.active;
+    const productId = prod.id;
+
+    const request: StatusRequest = {
+      productId,
+      newActive
+    }
+
+    this.productService.updateStatus(request).subscribe({
       next: () => {
         this.productResource.reload();
-        this.showToast(`Producto "${prod.name}" se dio de baja correctamente.`, 'unsubscribe');
+        const message = newActive
+        ? `Producto "${prod.name}" activado correctamente.`
+        : `Producto "${prod.name}" se dio de baja correctamente.`;
+
+      this.showToast(message, 'unsubscribe');
       },
       error: (err) => {
-        console.error('Error al dar de baja producto:', err);
-        this.showToast('No se pudo dar de baja el producto.', 'unsubscribe');
+        console.error('Error al actualizar estado del producto:', err);
+        this.showToast('No se pudo actualizar el estado del producto.','unsubscribe'
+      );
       }
     });
   }
