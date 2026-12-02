@@ -21,7 +21,7 @@ export class SidebarComponent {
   isMobileMenuOpen = this.sidebarState.isMobileMenuOpen;
 
   // Controla qué ítem con submenú está abierto (por defecto 'produc-lotes' si está activo)
-  expandedMenuId = signal<string | null>('produc-lotes');
+  expandedMenuId = signal<string | null>('inicio');
 
   user = signal({
     name: this.authCookieService.getEmail(),
@@ -57,9 +57,43 @@ export class SidebarComponent {
         },
       ],
     },
-    { id: 'invent-fefo', label: 'Inventario / FEFO', icon: 'inventory', route: '/inventory' },
-    { id: 'control-calidad', label: 'Control de Calidad', icon: 'verified', route: '/quality' },
-    { id: 'despach-mapa', label: 'Despachos y Mapa', icon: 'map', route: '/dispatch' },
+    { id: 'inventario-fefo', label: 'Inventario / FEFO', icon: 'inventory',
+      children: [
+        {
+          id: 'sub-hd-inventory',
+          label: 'Inventario',
+          icon: 'warehouse',
+          route: '/hd-inventory',
+          queryParams: { tab: 'inventario' },
+        },
+        {
+          id: 'sub-inven-movement',
+          label: 'Movimientos',
+          icon: 'swap_horiz',
+          route: '/inventory-movement',
+          queryParams: { tab: 'movimientos' },
+        },
+      ],
+    },
+    { id: 'control-calidad', label: 'Control de Calidad', icon: 'verified', route: '/quality-inspection' },
+    { id: 'despacho-mapa', label: 'Despachos y Mapa', icon: 'map',
+      children: [
+        {
+          id: 'sub-locaciones',
+          label: 'Locaciones',
+          icon: 'location_on',
+          route: '/location',
+          queryParams: { tab: 'locaciones' },
+        },
+        {
+          id: 'sub-despachos',
+          label: 'Mapa de despachos',
+          icon: 'route',
+          route: '/dispatch',
+          queryParams: { tab: 'despachos' },
+        },
+      ],
+    },
     { id: 'reclamaciones', label: 'Reclamaciones', icon: 'support_agent', route: '/claims' },
     { id: 'reportesPDF/XLS', label: 'Reportes PDF/XLS', icon: 'assessment', route: '/reports' },
     { id: 'perfil', label: 'Mi perfil', icon: 'person', route: '/my-perfil' },
