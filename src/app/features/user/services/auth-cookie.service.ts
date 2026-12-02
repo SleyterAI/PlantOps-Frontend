@@ -19,6 +19,17 @@ export class AuthCookieService {
 
   public isAuthenticated = computed(() => !!this.tokenSignal());
 
+  public userId = computed(() => {
+    const token = this.tokenSignal();
+    if (!token) return null;
+    const decoded = jwtDecode<JwtPayload>(token);
+    return decoded.userId;
+  });
+
+  getUserId(): number | null {
+    return this.userId();
+  }
+
   public userRole = computed(() => {
     const token = this.tokenSignal();
     if (!token) return null;
@@ -26,8 +37,13 @@ export class AuthCookieService {
     return decoded.role;
   });
 
+  getRole(): string | null {
+    return this.userRole();
+  }
+
   public isAdmin = computed(() => this.userRole() === 'ROLE_ADMIN');
-  public isUser = computed(() => this.userRole() === 'ROLE_USER');
+  public isOperario = computed(() => this.userRole() === 'ROLE_OPERARIO');
+  public isCalidad = computed(() => this.userRole() === 'ROLE_CALIDAD');
 
   public userEmail = computed(() => {
     const token = this.tokenSignal();
