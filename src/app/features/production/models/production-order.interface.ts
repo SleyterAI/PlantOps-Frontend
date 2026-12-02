@@ -15,3 +15,9 @@ export interface ProductionOrderResponse {
   producedQuantity: number;
   productionDate: string;
 }
+
+export interface ProductionOrderSubmitEvent {
+  request: ProductionOrderRequest;
+  isEdit: boolean;
+  orderId?: number;
+}

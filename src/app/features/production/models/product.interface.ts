@@ -3,8 +3,8 @@ export interface ProductRequest{
   category: string;
   presentation: string;
   measureUnit: string;
-  daysUsefulLife: string;
-  active: Boolean;
+  daysUsefulLife: number;
+  active: boolean;
 }
 
 export interface ProductResponse{
@@ -14,6 +14,11 @@ export interface ProductResponse{
   category: string;
   presentation: string;
   measureUnit: string;
-  daysUsefulLife: string;
-  active: Boolean;
+  daysUsefulLife: number;
+  active: boolean;
+}
+
+export interface StatusRequest{
+  productId: number;
+  newActive: boolean;
 }
