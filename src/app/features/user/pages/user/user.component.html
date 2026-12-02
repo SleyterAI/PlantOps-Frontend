@@ -1,0 +1,96 @@
+<div class="general-content">
+  <div class="content-header">
+    <div class="header-copy">
+      <span class="header-eyebrow">Administración · Control de accesos</span>
+      <h2>Usuarios</h2>
+      <p class="section-desc">
+        Cuentas registradas en planta, asignación de roles y estado de acceso al sistema.
+      </p>
+    </div>
+
+    <button type="button" class="btn-create" (click)="openCreateModal()">
+      <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+      Crear usuario
+    </button>
+  </div>
+
+  <div class="table-container">
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Usuario</th>
+            <th>Correo</th>
+            <th>Rol</th>
+            <th>Estado</th>
+            <th class="text-right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of userResource.value(); track user.id) {
+            <tr>
+              <td class="fw-bold">
+                <span class="code-pill">#{{ user.id }}</span>
+              </td>
+              <td class="prod-name">{{ user.username }}</td>
+              <td>{{ user.email }}</td>
+              <td>
+                <span class="role-chip">{{ user.role }}</span>
+              </td>
+              <td>
+                <span class="status-pill" [class.status-pill--inactive]="!user.active">
+                  {{ user.active ? 'Activo' : 'Inactivo' }}
+                </span>
+              </td>
+              <td class="text-right actions-cell">
+                <button
+                  type="button"
+                  class="action-btn"
+                  (click)="onChangeRole(user)"
+                  title="Cambiar rol">
+                  <span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>
+                </button>
+                <button
+                  type="button"
+                  class="action-btn action-btn--cancel"
+                  (click)="onDelete(user)"
+                  title="Eliminar usuario">
+                  <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="empty-state">
+                <div class="empty-box">
+                  <span class="material-symbols-outlined" aria-hidden="true">group</span>
+                  <strong>No tienes usuarios registrados.</strong>
+                  <span>Crea un usuario para asignar accesos de administración, operación o calidad.</span>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+@if (isCreateModalOpen()) {
+  <app-user-form-modal
+    (save)="onSaveUser($event)"
+    (cancel)="closeCreateModal()" />
+}
+
+@if (editingRoleUser()) {
+  <app-role-form-modal
+    [user]="editingRoleUser()"
+    (save)="onSaveRole($event)"
+    (cancel)="closeRoleModal()" />
+}
+
+<app-toast
+  [message]="toastMessage()"
+  [type]="toastType()"
+  (close)="dismissToast()" />
