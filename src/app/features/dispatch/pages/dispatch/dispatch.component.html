@@ -1,0 +1,97 @@
+@if (selectedDispatchForMap(); as activeDispatch) {
+  <app-dispatch-map
+    [dispatch]="activeDispatch"
+    (back)="closeMapView()" />
+} @else {
+  <div class="general-content">
+    <div class="content-header">
+      <div class="header-copy">
+        <span class="header-eyebrow">Distribución y logística · Trazabilidad FEFO</span>
+        <h2>Despachos</h2>
+        <p class="section-desc">
+          Control de envíos, fechas estimadas de llegada y monitoreo de trayecto por despacho.
+        </p>
+      </div>
+
+      <button type="button" class="btn-create" (click)="openCreateModal()">
+        <span class="material-symbols-outlined" aria-hidden="true">add</span>
+        Crear despacho
+      </button>
+    </div>
+
+    <div class="table-container">
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Codigo</th>
+              <th>Resultado calidad</th>
+              <th>Origen</th>
+              <th>Destino</th>
+              <th>Fecha de salida</th>
+              <th>Fecha estimada de llegada</th>
+              <th>Estado</th>
+              <th class="text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (disp of dispatchResource.value(); track disp.id) {
+              <tr>
+                <td class="fw-bold">
+                  <span class="code-pill">{{ disp.dispatchCode }}</span>
+                </td>
+                <td>
+                  <span class="quality-chip">{{ disp.qualityResult }}</span>
+                </td>
+                <td class="prod-name">{{ disp.origin }}</td>
+                <td>
+                  <span class="dest-chip">{{ disp.destination }}</span>
+                </td>
+                <td class="date-cell">{{ disp.departureDate | smallDate}}</td>
+                <td>
+                  <span class="arrival-date">{{ disp.estimatedArrivalDate | smallDate}}</span>
+                </td>
+                <td>
+                  <span class="status-pill" [class.status-pill--inactive]="!disp.status">
+                    {{ disp.status }}
+                  </span>
+                </td>
+                <td class="text-right actions-cell">
+                  <button
+                    type="button"
+                    class="btn-map"
+                    (click)="onViewMap(disp)"
+                    title="Abrir mapa">
+                    <span class="material-symbols-outlined" aria-hidden="true">map</span>
+                    Abrir mapa
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="8" class="empty-state">
+                  <div class="empty-box">
+                    <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
+                    <strong>No tienes despachos registrados.</strong>
+                    <span>Crea un despacho para programar envíos y visualizar su trayecto en el mapa.</span>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+}
+
+@if (isFormModalOpen()) {
+  <app-dispatch-form-modal
+    (save)="onSaveDispatch($event)"
+    (cancel)="closeFormModal()" />
+}
+
+<app-toast
+  [message]="toastMessage()"
+  [type]="toastType()"
+  (close)="dismissToast()" />
