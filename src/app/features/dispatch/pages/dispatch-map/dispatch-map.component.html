@@ -1,0 +1,57 @@
+<div class="map-view">
+  <div class="map-topbar">
+    <div>
+      <span class="header-eyebrow">Seguimiento en ruta · OpenStreetMap</span>
+      <h2>Trayecto de despacho {{ dispatch().dispatchCode }}</h2>
+      <p class="section-desc">
+        Origen: <strong>{{ dispatch().origin }}</strong> → Destino: <strong>{{ dispatch().destination }}</strong>
+      </p>
+    </div>
+
+    <button type="button" class="btn-back" (click)="back.emit()">
+      <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      Volver a despachos
+    </button>
+  </div>
+
+  @if (hasArrived()) {
+  <div class="arrival-banner" role="status">
+    <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+    <div>
+      <strong>Su despacho llegó al destino</strong>
+      <span>El recorrido hacia {{ dispatch().destination }} completó su tiempo estimado de llegada.</span>
+    </div>
+  </div>
+  }
+
+  <div class="telemetry-bar">
+    <div class="telemetry-item">
+      <span>Salida</span>
+      <strong>{{ dispatch().departureDate | smallDate}}</strong>
+    </div>
+    <div class="telemetry-item">
+      <span>Llegada estimada</span>
+      <strong>{{ dispatch().estimatedArrivalDate | smallDate}}</strong>
+    </div>
+    <div class="telemetry-item">
+      <span>Avance estimado</span>
+      <strong>{{ progressPercent() }}%</strong>
+    </div>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill" [style.width.%]="progressPercent()"></div>
+  </div>
+
+  <div class="map-card">
+    <div #mapCanvas class="map-canvas" role="region" aria-label="Mapa del trayecto del despacho"></div>
+
+    @if (locationsResource.isLoading()) {
+    <div class="map-status" role="status">Cargando ubicaciones…</div>
+    } @else if (locationsResource.error()) {
+    <div class="map-status map-status--error" role="alert">
+      No se pudo obtener la ubicación exacta de origen o destino.
+    </div>
+    }
+  </div>
+</div>

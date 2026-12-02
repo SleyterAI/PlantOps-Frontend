@@ -1,0 +1,199 @@
+.map-view {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: #263A35;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.map-topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.header-eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #96542b;
+  background-color: rgba(179, 106, 60, 0.14);
+  border: 1px solid rgba(179, 106, 60, 0.28);
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.45rem;
+}
+
+.map-topbar h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.section-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #475953;
+}
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 38px;
+  padding: 0 1rem;
+  border-radius: 10px;
+  border: 1px solid #c7bfb0;
+  background: #FCFBF8;
+  color: #263A35;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.btn-back:hover {
+  background: #F5F3ED;
+  border-color: #263A35;
+}
+
+.arrival-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.15rem;
+  border-radius: 14px;
+  background: rgba(108, 129, 119, 0.18);
+  border: 1px solid #6C8177;
+  color: #263A35;
+}
+
+.arrival-banner .material-symbols-outlined {
+  font-size: 1.6rem;
+  color: #263A35;
+}
+
+.arrival-banner div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.arrival-banner strong {
+  font-size: 0.95rem;
+}
+
+.arrival-banner span {
+  font-size: 0.82rem;
+  color: #475953;
+}
+
+.telemetry-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.telemetry-item {
+  background: #FCFBF8;
+  border: 1px solid #dfd9cb;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.telemetry-item span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6C8177;
+}
+
+.telemetry-item strong {
+  font-size: 0.92rem;
+  color: #263A35;
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #ECE8DE;
+  overflow: hidden;
+  border: 1px solid #dfd9cb;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6C8177 0%, #B36A3C 100%);
+  transition: width 350ms linear;
+}
+
+.map-card {
+  background: #FCFBF8;
+  border: 1px solid #dfd9cb;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 14px 30px -16px rgba(38, 58, 53, 0.14);
+}
+
+.map-canvas {
+  width: 100%;
+  height: 430px;
+  z-index: 1;
+}
+
+.map-status {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(252, 251, 248, 0.85);
+  color: #475953;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.map-status--error {
+  color: #96542b;
+}
+
+:host ::ng-deep .truck-marker-icon {
+  background: transparent;
+  border: none;
+}
+
+:host ::ng-deep .truck-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #B36A3C;
+  color: #F5F3ED;
+  border: 2px solid #FCFBF8;
+  box-shadow: 0 6px 14px rgba(20, 31, 28, 0.35);
+  display: grid;
+  place-items: center;
+}
+
+:host ::ng-deep .truck-badge .material-symbols-outlined {
+  font-size: 1.15rem;
+}
+
+@media (max-width: 640px) {
+  .telemetry-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .map-canvas {
+    height: 340px;
+  }
+}
