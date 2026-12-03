@@ -1,0 +1,88 @@
+<div class="general-content">
+  <div class="content-header">
+    <div class="header-copy">
+      <span class="header-eyebrow">Trazabilidad · Movimientos de stock</span>
+      <h2>Movimientos de inventario</h2>
+      <p class="section-desc">
+        Historial de entradas, salidas y traslados entre ubicaciones registradas en planta.
+      </p>
+    </div>
+  </div>
+
+  @if (inventoryMovResource.isLoading()) {
+    <div class="state-card state-card--loading" role="status">
+      <span class="material-symbols-outlined spin-icon" aria-hidden="true">sync</span>
+      <div>
+        <strong>Cargando movimientos de inventario...</strong>
+        <span>Obteniendo registros desde el servidor.</span>
+      </div>
+    </div>
+  } @else if (inventoryMovResource.error(); as err) {
+    <div class="state-card state-card--error" role="alert">
+      <div class="error-copy">
+        <span class="material-symbols-outlined" aria-hidden="true">error</span>
+        <div>
+          <strong>Error al cargar movimientos</strong>
+          <span>{{ $any(err)?.error?.message || $any(err)?.message || 'No se pudieron cargar los movimientos de inventario.' }}</span>
+        </div>
+      </div>
+      <button type="button" class="btn-retry" (click)="retry()">
+        <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+        Reintentar
+      </button>
+    </div>
+  } @else {
+    <div class="table-container">
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nombre de usuario</th>
+              <th>Producto</th>
+              <th>Origen</th>
+              <th>Cantidad</th>
+              <th>Destino</th>
+              <th>Tipo de mov</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (inv of inventoryMovResource.value(); track inv.id) {
+              <tr>
+                <td class="fw-bold">
+                  <span class="code-pill">{{ inv.username }}</span>
+                </td>
+                <td class="prod-name">{{ inv.productName }}</td>
+                <td>
+                  <span class="location-chip">{{ inv.origin }}</span>
+                </td>
+                <td>
+                  <span class="qty-pill">{{ inv.quantity }}</span>
+                </td>
+                <td>
+                  <span class="location-chip">{{ inv.destination }}</span>
+                </td>
+                <td>
+                  <span class="type-chip">{{ inv.type }}</span>
+                </td>
+
+                <td class="date-cell">{{ inv.date | smallDate}}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="7" class="empty-state">
+                  <div class="empty-box">
+                    <span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span>
+                    <strong>No hay movimientos de inventario registrados.</strong>
+                    <span>Los movimientos aparecerán aquí conforme se registren operaciones en planta.</span>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+</div>
+
