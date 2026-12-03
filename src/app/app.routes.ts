@@ -6,7 +6,6 @@ import { StartComponent } from './features/start/start.component';
 import { authGuard } from './core/guards/auth.guard';
 import { adminGuard } from './core/guards/admin.guard';
 import { DashboardComponent } from './features/dashboard/dashboard.component';
-import { InventoryComponent } from './features/inventory/inventory.component';
 import { ClaimsComponent } from './features/claims/claims.component';
 import { ReportsComponent } from './features/reports/reports.component';
 import { ProductsComponent } from './features/production/pages/products/products.component';
@@ -16,6 +15,8 @@ import { LocationsComponent } from './features/dispatch/pages/locations/location
 import { DispatchComponent } from './features/dispatch/pages/dispatch/dispatch.component';
 import { QualityInspectionComponent } from './features/quality-control/pages/quality-inspection/quality-inspection.component';
 import { UserComponent } from './features/user/pages/user/user.component';
+import { HqInventoryComponent } from './features/inventory/pages/hq-inventory/hq-inventory.component';
+import { InventoryMovementComponent } from './features/inventory/pages/inventory-movement/inventory-movement.component';
 
 export const routes: Routes = [
   {
@@ -36,7 +37,9 @@ export const routes: Routes = [
       { path: 'production-orders', component: ProductionOrderComponent},
       { path: 'products', component: ProductsComponent},
 
-      { path: 'inventory', component: InventoryComponent },
+      { path: 'hq-inventory', component: HqInventoryComponent },
+      { path: 'inventory-movements', component: InventoryMovementComponent },
+
       { path: 'quality-inspection', component: QualityInspectionComponent },
 
       { path: 'dispatch', component: DispatchComponent },
