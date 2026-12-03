@@ -1,0 +1,78 @@
+<div class="general-content">
+  <div class="content-header">
+    <div class="header-copy">
+      <span class="header-eyebrow">Inventario centralizado · Semáforo FEFO</span>
+      <h2>Inventario de sede principal</h2>
+      <p class="section-desc">
+        Existencias disponibles, cantidades retenidas y semáforo de vencimiento según prioridad FEFO.
+      </p>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Sede principal</th>
+            <th>Nombre del producto</th>
+            <th>Cantidad disponible</th>
+            <th>Cantidad retenida</th>
+            <th>Estado FEFO</th>
+            <th>Fecha de actualizacion</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (hq of hqInventoryResource.value(); track hq.id) {
+            <tr>
+              <td class="fw-bold">
+                <span class="code-pill">{{ hq.locationName }}</span>
+              </td>
+              <td class="prod-name">{{ hq.productName }}</td>
+              <td>
+                <span class="qty-available">{{ hq.availableQuantity }}</span>
+              </td>
+              <td>
+                <span class="qty-withheld">{{ hq.withheldQuantity }}</span>
+              </td>
+              <td>
+                <span
+                  class="status-pill"
+                  [class.status-pill--vigente]="hq.status === FefoStatus.VIGENTE"
+                  [class.status-pill--proximo]="hq.status === FefoStatus.PROXIMO_A_VENCER"
+                  [class.status-pill--vencido]="hq.status === FefoStatus.VENCIDO">
+                  @switch (hq.status) {
+                    @case (FefoStatus.VIGENTE) {
+                      Vigente
+                    }
+                    @case (FefoStatus.PROXIMO_A_VENCER) {
+                      Próximo a vencer
+                    }
+                    @case (FefoStatus.VENCIDO) {
+                      Vencido
+                    }
+                    @default {
+                      {{ hq.status }}
+                    }
+                  }
+                </span>
+              </td>
+              <td class="date-cell">{{ hq.updateDate }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="empty-state">
+                <div class="empty-box">
+                  <span class="material-symbols-outlined" aria-hidden="true">warehouse</span>
+                  <strong>No hay registros de inventario en sede principal.</strong>
+                  <span>Las existencias aparecerán aquí cuando se registren movimientos o recepciones.</span>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
