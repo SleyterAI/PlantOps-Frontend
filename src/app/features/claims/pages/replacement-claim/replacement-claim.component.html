@@ -1,0 +1,120 @@
+<div class="general-content">
+  <div class="content-header">
+    <div class="header-copy">
+      <span class="header-eyebrow">Control de incidencias · FEFO</span>
+      <h2>Reclamos de reposición</h2>
+      <p class="section-desc">
+        Registro y seguimiento de incidencias en despachos, cantidades afectadas y autorizaciones.
+      </p>
+    </div>
+
+    <button type="button" class="btn-create" (click)="openCreateModal()">
+      <span class="material-symbols-outlined" aria-hidden="true">add</span>
+      Crear reclamo
+    </button>
+  </div>
+
+  @if (replacementResource.isLoading()) {
+    <div class="state-card state-card--loading" role="status">
+      <span class="material-symbols-outlined spin-icon" aria-hidden="true">sync</span>
+      <div>
+        <strong>Cargando reclamos de reposición...</strong>
+        <span>Obteniendo registros desde el servidor.</span>
+      </div>
+    </div>
+  } @else if (replacementResource.error(); as err) {
+    <div class="state-card state-card--error" role="alert">
+      <div class="error-copy">
+        <span class="material-symbols-outlined" aria-hidden="true">error</span>
+        <div>
+          <strong>Error al cargar reclamos de reposición</strong>
+          <span>{{ $any(err)?.error?.message || $any(err)?.message || 'No se pudieron cargar los reclamos.' }}</span>
+        </div>
+      </div>
+      <button type="button" class="btn-retry" (click)="replacementResource.reload()">
+        <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+        Reintentar
+      </button>
+    </div>
+  } @else {
+    <div class="table-container">
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Despacho</th>
+              <th>Ubicación</th>
+              <th>Tipo incidencia</th>
+              <th>Cant. afectada</th>
+              <th>Estado</th>
+              <th>Autorizado por</th>
+              <th>Fecha autorización</th>
+              <th class="text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (repl of replacementResource.value(); track repl.id) {
+              <tr>
+                <td class="fw-bold">
+                  <span class="code-pill">{{ repl.claimCode }}</span>
+                </td>
+                <td class="prod-name">{{ repl.dispatchCode }}</td>
+                <td>
+                  <span class="location-chip">{{ repl.locationName }}</span>
+                </td>
+                <td>{{ repl.incidentType }}</td>
+                <td>
+                  <span class="qty-pill">{{ repl.affectedQuantity }}</span>
+                </td>
+                <td>
+                  <span class="status-chip">{{ repl.status }}</span>
+                </td>
+                <td>{{ repl.authorizedBy }}</td>
+                <td class="date-cell">{{ repl.authorizationDate | smallDate}}</td>
+                <td class="text-right actions-cell">
+                  <button
+                    type="button"
+                    class="action-btn"
+                    (click)="onEditReplacement(repl)"
+                    title="Editar reclamo">
+                    <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="action-btn action-btn--cancel"
+                    (click)="delete(repl)"
+                    title="Eliminar reclamo">
+                    <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="9" class="empty-state">
+                  <div class="empty-box">
+                    <span class="material-symbols-outlined" aria-hidden="true">assignment_late</span>
+                    <strong>No tienes reclamos de reposición registrados.</strong>
+                    <span>Registra un reclamo para gestionar incidencias sobre despachos y sedes.</span>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+</div>
+
+@if (isFormModalOpen()) {
+  <app-replacement-form-modal
+    [claim]="editingClaim()"
+    (save)="onSaveReplacement($event)"
+    (cancel)="closeFormModal()" />
+}
+
+<app-toast
+  [message]="toastMessage()"
+  [type]="toastType()"
+  (close)="dismissToast()" />
