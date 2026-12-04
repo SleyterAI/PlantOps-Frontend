@@ -1,0 +1,40 @@
+<div class="panel-card">
+  <div class="panel-header">
+    <div>
+      <span class="panel-eyebrow">Disponibilidad</span>
+      <h3>Stock por sede</h3>
+    </div>
+    <button type="button" class="mini-btn" (click)="reloadRequested.emit()" title="Recargar">
+      <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+    </button>
+  </div>
+
+  @if (isLoading()) {
+    <div class="panel-empty">Cargando stock por sede...</div>
+  } @else {
+    <div class="table-wrapper">
+      <table class="mini-table">
+        <thead>
+          <tr>
+            <th>Sede</th>
+            <th class="text-right">Stock disponible</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (site of items(); track site.locationId) {
+            <tr>
+              <td class="fw-bold">{{ site.locationName }}</td>
+              <td class="text-right">
+                <span class="qty-pill">{{ site.availableQuantity }}</span>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="2" class="panel-empty">Sin datos de stock por sede.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
