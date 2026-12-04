@@ -1,0 +1,96 @@
+<div class="dashboard-page">
+  <header class="dashboard-header">
+    <div class="header-copy">
+      <span class="header-eyebrow">Centro de control · FEFO</span>
+      <h2>Dashboard operativo</h2>
+      <p class="section-desc">
+        Indicadores clave, disponibilidad por sede, semáforo de vencimientos, alertas y auditoría.
+      </p>
+    </div>
+
+    <div class="header-actions">
+      <button
+        type="button"
+        class="btn-secondary"
+        (click)="refreshAll()"
+        [disabled]="dashboardResource.isLoading()">
+        <span
+          class="material-symbols-outlined"
+          [class.spin-icon]="dashboardResource.isLoading()"
+          aria-hidden="true">
+          refresh
+        </span>
+        Actualizar
+      </button>
+
+      <button
+        type="button"
+        class="btn-export"
+        (click)="onExportPdf()"
+        [disabled]="isExportingPdf()">
+        <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+        {{ isExportingPdf() ? 'Exportando PDF...' : 'Exportar PDF' }}
+      </button>
+
+      <button
+        type="button"
+        class="btn-export btn-export--excel"
+        (click)="onExportExcel()"
+        [disabled]="isExportingExcel()">
+        <span class="material-symbols-outlined" aria-hidden="true">table_view</span>
+        {{ isExportingExcel() ? 'Exportando Excel...' : 'Exportar Excel' }}
+      </button>
+    </div>
+  </header>
+
+  @if (dashboardResource.error(); as err) {
+    <div class="error-banner" role="alert">
+      <span class="material-symbols-outlined" aria-hidden="true">error</span>
+      <div>
+        <strong>No se pudo cargar el resumen del dashboard</strong>
+        <span>{{ $any(err)?.error?.message || $any(err)?.message || 'Error al consultar el servidor.' }}</span>
+      </div>
+      <button type="button" class="btn-secondary" (click)="refreshAll()">Reintentar</button>
+    </div>
+  }
+
+  <section class="section-block">
+    <app-kpi-cards
+      [kpis]="kpis()"
+      [isLoading]="dashboardResource.isLoading()" />
+  </section>
+
+  <section class="grid-two-col">
+    <app-stock-by-site
+      [items]="stockBySite()"
+      [isLoading]="dashboardResource.isLoading()"
+      (reloadRequested)="dashboardResource.reload()" />
+
+    <app-alerts-panel
+      [alerts]="alerts()"
+      [isLoading]="dashboardResource.isLoading()"
+      (reloadRequested)="dashboardResource.reload()" />
+  </section>
+
+  <section class="section-block">
+    <app-batch-traffic-light
+      [batches]="batches()"
+      [isLoading]="dashboardResource.isLoading()"
+      (reloadRequested)="dashboardResource.reload()" />
+  </section>
+
+  <section class="section-block">
+    <app-audit-table
+      [pageData]="auditResource.value() ?? null"
+      [filter]="auditFilter()"
+      [isLoading]="auditResource.isLoading()"
+      [error]="auditResource.error()"
+      (filterChange)="onAuditFilterChange($event)"
+      (reloadRequested)="auditResource.reload()" />
+  </section>
+</div>
+
+<app-toast
+  [message]="toastMessage()"
+  [type]="toastType()"
+  (close)="dismissToast()" />
