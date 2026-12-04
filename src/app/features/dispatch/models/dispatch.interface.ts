@@ -14,7 +14,7 @@ export interface DetailDispatchResponse {
   destination: string;
   departureDate: string;
   estimatedArrivalDate: string;
-  status: boolean;
+  status: DispatchStatus;
 }
 
 export enum DispatchStatus{
