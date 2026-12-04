@@ -1,0 +1,88 @@
+<div class="panel-card">
+  <div class="panel-header">
+    <div>
+      <span class="panel-eyebrow">Trazabilidad de cambios</span>
+      <h3>Auditoría del sistema</h3>
+    </div>
+
+    <form [formGroup]="rangeForm" (ngSubmit)="applyRange()" class="filter-bar">
+      <label class="filter-field">
+        <span>Desde</span>
+        <input type="date" formControlName="from" />
+      </label>
+
+      <label class="filter-field">
+        <span>Hasta</span>
+        <input type="date" formControlName="to" />
+      </label>
+
+      <button type="submit" class="btn-filter">Filtrar</button>
+    </form>
+  </div>
+
+  @if (isLoading()) {
+    <div class="panel-empty">Cargando registros de auditoría...</div>
+  } @else if (error()) {
+    <div class="panel-error">
+      <span>No se pudo cargar la auditoría.</span>
+      <button type="button" class="btn-filter" (click)="reloadRequested.emit()">Reintentar</button>
+    </div>
+  } @else {
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Usuario</th>
+            <th>Acción</th>
+            <th>Entidad</th>
+            <th>ID Entidad</th>
+            <th>Detalle</th>
+            <th>Fecha</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (log of pageData()?.content ?? []; track log.id) {
+            <tr>
+              <td class="fw-bold">{{ log.username }}</td>
+              <td>
+                <span class="action-chip">{{ log.action }}</span>
+              </td>
+              <td>{{ log.entityName }}</td>
+              <td>#{{ log.entityId }}</td>
+              <td>{{ log.details }}</td>
+              <td class="date-cell">{{ log.createdAt | smallDate}}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="panel-empty">No hay eventos de auditoría en el rango seleccionado.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (pageData(); as page) {
+      <div class="pagination-bar">
+        <span class="page-info">
+          Página {{ page.number + 1 }} de {{ page.totalPages || 1 }} ({{ page.totalElements }} registros)
+        </span>
+        <div class="page-buttons">
+          <button
+            type="button"
+            class="page-btn"
+            [disabled]="page.first"
+            (click)="goToPage(page.number - 1)">
+            Anterior
+          </button>
+          <button
+            type="button"
+            class="page-btn"
+            [disabled]="page.last"
+            (click)="goToPage(page.number + 1)">
+            Siguiente
+          </button>
+        </div>
+      </div>
+    }
+  }
+</div>
