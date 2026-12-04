@@ -1,0 +1,117 @@
+<div class="modal-backdrop" (click)="cancel.emit()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <span class="modal-eyebrow">Reposición y reclamos · Trazabilidad</span>
+        <h3>{{ isEdit() ? 'Editar reclamo de reposición' : 'Nuevo reclamo de reposición' }}</h3>
+      </div>
+      <button type="button" class="icon-close" (click)="cancel.emit()" aria-label="Cerrar modal">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="modal-form" novalidate>
+      <div class="form-grid">
+        @if (!isEdit()) {
+          <div class="field">
+            <label for="detailDispatchId">Despacho</label>
+            <select
+              id="detailDispatchId"
+              formControlName="detailDispatchId"
+              [class.input-error]="hasError('detailDispatchId')">
+              <option [ngValue]="null">Seleccione un despacho</option>
+              @for (disp of dispatchesResource.value() ?? []; track disp.id) {
+                <option [ngValue]="disp.id">{{ disp.dispatchCode }}</option>
+              }
+            </select>
+            @if (hasError('detailDispatchId', 'required')) {
+              <span class="error-msg">El despacho es obligatorio.</span>
+            }
+          </div>
+
+          <div class="field">
+            <label for="locationId">Sede / Ubicación</label>
+            <select
+              id="locationId"
+              formControlName="locationId"
+              [class.input-error]="hasError('locationId')">
+              <option [ngValue]="null">Seleccione una ubicación</option>
+              @for (loc of locationsResource.value() ?? []; track loc.id) {
+                <option [ngValue]="loc.id">{{ loc.name }}</option>
+              }
+            </select>
+            @if (hasError('locationId', 'required')) {
+              <span class="error-msg">La ubicación es obligatoria.</span>
+            }
+          </div>
+        }
+
+        <div class="field" [class.field--full]="isEdit()">
+          <label for="incidentType">Tipo de incidencia</label>
+          <input
+            id="incidentType"
+            type="text"
+            formControlName="incidentType"
+            [class.input-error]="hasError('incidentType')"
+            placeholder="Ej. Envase abollado, merma en ruta" />
+          @if (hasError('incidentType', 'required')) {
+            <span class="error-msg">El tipo de incidencia es obligatorio.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="affectedQuantity">Cantidad afectada</label>
+          <input
+            id="affectedQuantity"
+            type="number"
+            min="1"
+            formControlName="affectedQuantity"
+            [class.input-error]="hasError('affectedQuantity')"
+            placeholder="Ej. 15" />
+          @if (hasError('affectedQuantity', 'required')) {
+            <span class="error-msg">La cantidad afectada es obligatoria.</span>
+          } @else if (hasError('affectedQuantity', 'min')) {
+            <span class="error-msg">Debe ser mayor o igual a 1.</span>
+          }
+        </div>
+
+        @if (isEdit()) {
+          <div class="field">
+            <label for="status">Estado</label>
+            <select
+              id="status"
+              formControlName="status"
+              [class.input-error]="hasError('status')">
+              @for (st of statusOptions; track st) {
+                <option [value]="st">{{ st }}</option>
+              }
+            </select>
+            @if (hasError('status', 'required')) {
+              <span class="error-msg">El estado es obligatorio.</span>
+            }
+          </div>
+        }
+
+        <div class="field" [class.field--full]="!isEdit()">
+          <label for="authorizedBy">Autorizado por</label>
+          <input
+            id="authorizedBy"
+            type="text"
+            formControlName="authorizedBy"
+            [class.input-error]="hasError('authorizedBy')"
+            placeholder="Nombre del responsable" />
+          @if (hasError('authorizedBy', 'required')) {
+            <span class="error-msg">El campo autorizado por es obligatorio.</span>
+          }
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" (click)="cancel.emit()">Cancelar</button>
+        <button type="submit" class="btn-save">
+          {{ isEdit() ? 'Guardar cambios' : 'Registrar reclamo' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
