@@ -1,0 +1,34 @@
+<div class="panel-card">
+  <div class="panel-header">
+    <div>
+      <span class="panel-eyebrow">Monitoreo</span>
+      <h3>Alertas activas</h3>
+    </div>
+    <button type="button" class="mini-btn" (click)="reloadRequested.emit()" title="Recargar">
+      <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+    </button>
+  </div>
+
+  @if (isLoading()) {
+    <div class="panel-empty">Cargando alertas...</div>
+  } @else {
+    <ul class="alert-list">
+      @for (alert of alerts(); track alert.referenceId + alert.generatedAt) {
+        <li
+          class="alert-item"
+          [class.alert-item--critical]="alert.severity === 'CRITICAL'"
+          [class.alert-item--warning]="alert.severity === 'WARNING'"
+          [class.alert-item--info]="alert.severity === 'INFO'">
+          <div class="alert-top">
+            <span class="severity-badge">{{ alert.severity }}</span>
+            <span class="alert-type">{{ alert.type }}</span>
+          </div>
+          <p class="alert-msg">{{ alert.message }}</p>
+          <span class="alert-meta">Ref #{{ alert.referenceId }} · {{ alert.generatedAt }}</span>
+        </li>
+      } @empty {
+        <li class="panel-empty">No hay alertas activas en este momento.</li>
+      }
+    </ul>
+  }
+</div>
