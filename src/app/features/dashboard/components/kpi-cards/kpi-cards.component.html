@@ -1,0 +1,46 @@
+<div class="kpi-grid">
+  <article class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Stock activo total</span>
+      <span class="material-symbols-outlined kpi-icon" aria-hidden="true">inventory_2</span>
+    </div>
+    <strong class="kpi-value">{{ isLoading() ? '...' : (kpis()?.totalActiveStock ?? 0) }}</strong>
+    <span class="kpi-sub">Unidades disponibles en planta</span>
+  </article>
+
+  <article class="kpi-card kpi-card--warning">
+    <div class="kpi-top">
+      <span class="kpi-label">Lotes por vencer</span>
+      <span class="material-symbols-outlined kpi-icon" aria-hidden="true">schedule</span>
+    </div>
+    <strong class="kpi-value">{{ isLoading() ? '...' : (kpis()?.expiringBatches ?? 0) }}</strong>
+    <span class="kpi-sub">Prioridad de rotación FEFO</span>
+  </article>
+
+  <article class="kpi-card kpi-card--accent">
+    <div class="kpi-top">
+      <span class="kpi-label">Lotes retenidos</span>
+      <span class="material-symbols-outlined kpi-icon" aria-hidden="true">pause_circle</span>
+    </div>
+    <strong class="kpi-value">{{ isLoading() ? '...' : (kpis()?.retainedBatches ?? 0) }}</strong>
+    <span class="kpi-sub">En revisión de calidad</span>
+  </article>
+
+  <article class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Despachos activos</span>
+      <span class="material-symbols-outlined kpi-icon" aria-hidden="true">local_shipping</span>
+    </div>
+    <strong class="kpi-value">{{ isLoading() ? '...' : (kpis()?.activeDispatches ?? 0) }}</strong>
+    <span class="kpi-sub">En preparación o tránsito</span>
+  </article>
+
+  <article class="kpi-card kpi-card--alert">
+    <div class="kpi-top">
+      <span class="kpi-label">Alertas activas</span>
+      <span class="material-symbols-outlined kpi-icon" aria-hidden="true">notifications_active</span>
+    </div>
+    <strong class="kpi-value">{{ isLoading() ? '...' : (kpis()?.activeAlerts ?? 0) }}</strong>
+    <span class="kpi-sub">Requieren atención operativa</span>
+  </article>
+</div>
