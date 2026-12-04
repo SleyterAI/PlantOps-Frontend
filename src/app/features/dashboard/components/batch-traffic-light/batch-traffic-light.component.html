@@ -1,0 +1,54 @@
+<div class="panel-card">
+  <div class="panel-header">
+    <div>
+      <span class="panel-eyebrow">Vencimientos · FEFO</span>
+      <h3>Semáforo de lotes</h3>
+    </div>
+    <button type="button" class="mini-btn" (click)="reloadRequested.emit()" title="Recargar">
+      <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+    </button>
+  </div>
+
+  @if (isLoading()) {
+    <div class="panel-empty">Cargando semáforo de lotes...</div>
+  } @else {
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Lote</th>
+            <th>Producto</th>
+            <th>Vencimiento</th>
+            <th>Días restantes</th>
+            <th>Estado FEFO</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (batch of batches(); track batch.batchId) {
+            <tr>
+              <td class="fw-bold">
+                <span class="code-pill">{{ batch.batchCode }}</span>
+              </td>
+              <td class="prod-name">{{ batch.productName }}</td>
+              <td class="date-cell">{{ batch.expirationDate }}</td>
+              <td>{{ batch.daysToExpire }} días</td>
+              <td>
+                <span
+                  class="fefo-pill"
+                  [class.fefo-pill--ok]="batch.fefoStatus === 'VIGENTE'"
+                  [class.fefo-pill--warning]="batch.fefoStatus === 'PROXIMO_A_VENCER'"
+                  [class.fefo-pill--expired]="batch.fefoStatus === 'VENCIDO'">
+                  {{ batch.fefoStatus }}
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="panel-empty">No hay lotes registrados en el semáforo.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

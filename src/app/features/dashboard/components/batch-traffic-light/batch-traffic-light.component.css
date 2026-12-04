@@ -1,0 +1,151 @@
+.panel-card {
+  background-color: #FCFBF8;
+  border: 1px solid #dfd9cb;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 26px -16px rgba(38, 58, 53, 0.14);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.95rem 1.15rem;
+  border-bottom: 1px solid #dfd9cb;
+  background-color: #F5F3ED;
+}
+
+.panel-eyebrow {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #96542b;
+}
+
+.panel-header h3 {
+  margin: 0.1rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #263A35;
+}
+
+.mini-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #c7bfb0;
+  background-color: #FCFBF8;
+  color: #263A35;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.mini-btn .material-symbols-outlined {
+  font-size: 1rem;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  text-align: left;
+}
+
+.data-table thead {
+  background: linear-gradient(180deg, #263A35 0%, #314943 100%);
+  color: #F5F3ED;
+}
+
+.data-table th {
+  padding: 0.75rem 1rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #dfd9cb;
+  color: #475953;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.fw-bold {
+  font-weight: 700;
+  color: #263A35;
+}
+
+.prod-name {
+  font-weight: 600;
+  color: #263A35;
+}
+
+.code-pill {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #263A35;
+  background-color: #ECE8DE;
+  border: 1px solid #c7bfb0;
+  padding: 0.2rem 0.55rem;
+  border-radius: 8px;
+}
+
+.date-cell {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fefo-pill {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.fefo-pill--ok {
+  color: #166534;
+  background-color: #dcfce7;
+  border-color: #86efac;
+}
+
+.fefo-pill--warning {
+  color: #854d0e;
+  background-color: #fef9c3;
+  border-color: #fde047;
+}
+
+.fefo-pill--critical {
+  color: #96542b;
+  background-color: rgba(179, 106, 60, 0.16);
+  border-color: rgba(179, 106, 60, 0.45);
+}
+
+.fefo-pill--expired {
+  color: #991b1b;
+  background-color: #fee2e2;
+  border-color: #fca5a5;
+}
+
+.panel-empty {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: #6C8177;
+  font-size: 0.85rem;
+}
