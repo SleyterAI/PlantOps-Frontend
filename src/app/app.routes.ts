@@ -5,8 +5,6 @@ import { FullPageComponent } from './layout/full-page/full-page.component';
 import { StartComponent } from './features/start/start.component';
 import { authGuard } from './core/guards/auth.guard';
 import { adminGuard } from './core/guards/admin.guard';
-import { DashboardComponent } from './features/dashboard/dashboard.component';
-import { ClaimsComponent } from './features/claims/claims.component';
 import { ReportsComponent } from './features/reports/reports.component';
 import { ProductsComponent } from './features/production/pages/products/products.component';
 import { BatchsComponent } from './features/production/pages/batchs/batchs.component';
@@ -17,6 +15,8 @@ import { QualityInspectionComponent } from './features/quality-control/pages/qua
 import { UserComponent } from './features/user/pages/user/user.component';
 import { HqInventoryComponent } from './features/inventory/pages/hq-inventory/hq-inventory.component';
 import { InventoryMovementComponent } from './features/inventory/pages/inventory-movement/inventory-movement.component';
+import { ReplacementClaimComponent } from './features/claims/pages/replacement-claim/replacement-claim.component';
+import { DashboardPageComponent } from './features/dashboard/pages/dashboard-page/dashboard-page.component';
 
 export const routes: Routes = [
   {
@@ -31,7 +31,7 @@ export const routes: Routes = [
     children: [
       { path: '',redirectTo: 'start',pathMatch: 'full' },
       { path: 'start', component: StartComponent },
-      { path: 'dashboard', component: DashboardComponent },
+      { path: 'dashboard', component: DashboardPageComponent },
 
       { path: 'batchs', component: BatchsComponent},
       { path: 'production-orders', component: ProductionOrderComponent},
@@ -45,7 +45,7 @@ export const routes: Routes = [
       { path: 'dispatch', component: DispatchComponent },
       { path: 'location', component: LocationsComponent },
 
-      { path: 'claims', component: ClaimsComponent},
+      { path: 'claims', component: ReplacementClaimComponent},
       { path: 'reports', component: ReportsComponent },
       { path: 'my-perfil',component: UserComponent },
     ]
