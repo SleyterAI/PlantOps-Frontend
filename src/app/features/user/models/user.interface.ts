@@ -4,6 +4,12 @@ export enum Role {
   CALIDAD = 'CALIDAD',
 }
 
+export enum UserRole {
+  ADMIN = 'ROLE_ADMIN',
+  OPERARIO = 'ROLE_OPERARIO',
+  CALIDAD = 'ROLE_CALIDAD',
+}
+
 export interface UserRequest {
   username: string;
   email: string;
