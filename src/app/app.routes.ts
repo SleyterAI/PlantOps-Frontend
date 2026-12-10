@@ -4,7 +4,6 @@ import { LoginPageComponent } from './features/user/pages/login-page/login-page.
 import { FullPageComponent } from './layout/full-page/full-page.component';
 import { StartComponent } from './features/start/start.component';
 import { authGuard } from './core/guards/auth.guard';
-import { adminGuard } from './core/guards/admin.guard';
 import { ReportsComponent } from './features/reports/reports.component';
 import { ProductsComponent } from './features/production/pages/products/products.component';
 import { BatchsComponent } from './features/production/pages/batchs/batchs.component';
@@ -17,6 +16,8 @@ import { HqInventoryComponent } from './features/inventory/pages/hq-inventory/hq
 import { InventoryMovementComponent } from './features/inventory/pages/inventory-movement/inventory-movement.component';
 import { ReplacementClaimComponent } from './features/claims/pages/replacement-claim/replacement-claim.component';
 import { DashboardPageComponent } from './features/dashboard/pages/dashboard-page/dashboard-page.component';
+import { roleGuard } from './core/guards/role.guard';
+import { UserRole } from './features/user/models/user.interface';
 
 export const routes: Routes = [
   {
@@ -28,39 +29,79 @@ export const routes: Routes = [
   {
     path: '', component: FullPageComponent,
     canActivate: [authGuard],
+    canActivateChild: [roleGuard],
     children: [
-      { path: '',redirectTo: 'start',pathMatch: 'full' },
-      { path: 'start', component: StartComponent },
-      { path: 'dashboard', component: DashboardPageComponent },
+      { path: '', redirectTo: 'start', pathMatch: 'full' },
+      { path: 'start', component: StartComponent,
+        data: {
+          roles: [UserRole.ADMIN, UserRole.CALIDAD, UserRole.OPERARIO]
+        }
+      },
+      { path: 'dashboard', component: DashboardPageComponent,
+        data: {
+          roles: [ UserRole.ADMIN ]
+        }
+      },
 
-      { path: 'batchs', component: BatchsComponent},
-      { path: 'production-orders', component: ProductionOrderComponent},
-      { path: 'products', component: ProductsComponent},
+      { path: 'batchs', component: BatchsComponent,
+        data: {
+          roles: [UserRole.OPERARIO]
+        }
+      },
+      { path: 'production-orders', component: ProductionOrderComponent,
+        data: {
+          roles: [UserRole.OPERARIO]
+        }
+      },
+      { path: 'products', component: ProductsComponent,
+        data: {
+          roles: [UserRole.OPERARIO]
+        }
+      },
 
-      { path: 'hq-inventory', component: HqInventoryComponent },
-      { path: 'inventory-movements', component: InventoryMovementComponent },
+      { path: 'hq-inventory', component: HqInventoryComponent,
+        data: {
+          roles: [UserRole.OPERARIO]
+        }
+      },
+      { path: 'inventory-movements', component: InventoryMovementComponent,
+        data: {
+          roles: [UserRole.OPERARIO]
+        }
+      },
 
-      { path: 'quality-inspection', component: QualityInspectionComponent },
+      { path: 'quality-inspection', component: QualityInspectionComponent,
+        data: {
+          roles: [UserRole.CALIDAD]
+        }
+      },
 
-      { path: 'dispatch', component: DispatchComponent },
-      { path: 'location', component: LocationsComponent },
+      { path: 'dispatch', component: DispatchComponent,
+        data: {
+          roles: [UserRole.OPERARIO]
+        }
+      },
+      { path: 'location', component: LocationsComponent,
+        data: {
+          roles: [UserRole.OPERARIO]
+        }
+      },
 
-      { path: 'claims', component: ReplacementClaimComponent},
-      { path: 'reports', component: ReportsComponent },
-      { path: 'my-perfil',component: UserComponent },
+      { path: 'claims', component: ReplacementClaimComponent,
+        data: {
+          roles: [UserRole.CALIDAD]
+        }
+      },
+      { path: 'reports', component: ReportsComponent,
+        data: {
+          roles: [UserRole.ADMIN]
+        }
+      },
+      { path: 'my-perfil',component: UserComponent,
+        data: {
+          roles: [UserRole.ADMIN, UserRole.CALIDAD, UserRole.OPERARIO]
+        }
+      },
     ]
   },
-  {
-    path: 'admin', component: FullPageComponent,
-    canActivate: [adminGuard],
-    children: [
-      /*{ path: '', redirectTo: 'returns', pathMatch: 'full' },
-      { path: 'returns', component: ReturnsComponent },
-      { path: 'returns/check-detail/:id', component: CheckDetailComponent },
-      { path: 'returns/view-detail/:id', component: ViewDetailComponent },
-      { path: 'orders', component: OrdersComponent },
-      { path: 'orders/:id', component: OrderDetailAdminComponent },
-      { path: 'users', component: UsersComponent },*/
-    ]
-  }
 ];
