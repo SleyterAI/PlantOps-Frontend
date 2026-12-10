@@ -43,7 +43,7 @@ export class LoginPageComponent {
       next: () => {
         this.isSubmitting.set(false);
         console.log('Inicio exitoso');
-        if (this.authCookieService.isAdmin()) this.router.navigate(['/admin']);
+        if (this.authCookieService.isAdmin()) this.router.navigate(['/start']);
         else this.router.navigate(['/start']);
       },
       error: (error) => {
