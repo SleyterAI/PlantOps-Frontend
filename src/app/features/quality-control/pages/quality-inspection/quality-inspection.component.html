@@ -19,29 +19,29 @@
       <table class="data-table">
         <thead>
           <tr>
+            <th>Inspector</th>
             <th>Codigo de Lote</th>
-            <th>Nombre de usuario</th>
+            <th>Retencion</th>
+            <th>Observaciones</th>
+            <th>Evidencia</th>
             <th>Fecha de inspeccion</th>
             <th>Resultado</th>
-            <th>Evidencia Fotografica</th>
-            <th>Observaciones</th>
             <th class="text-right">Acciones</th>
           </tr>
         </thead>
         <tbody>
           @for (insp of inspectionsResource.value(); track insp.id) {
             <tr>
+              <td class="prod-name">{{ insp.userName }}</td>
               <td class="fw-bold">
                 <span class="code-pill">{{ insp.batchCode }}</span>
               </td>
-              <td class="prod-name">{{ insp.userName }}</td>
               <td>
-                <span class="date-chip">{{ insp.inspectionDate }}</span>
+                <span class="date-chip">{{ insp.withheldQuantity }}</span>
               </td>
+
               <td>
-                <span class="status-badge" [class]="getResultClass(insp.result)">
-                  {{ insp.result }}
-                </span>
+                <span class="obs-text">{{ insp.observations || 'Sin observaciones' }}</span>
               </td>
               <td>
                 @if (insp.urlEvidence) {
@@ -57,7 +57,12 @@
                 }
               </td>
               <td>
-                <span class="obs-text">{{ insp.observations || 'Sin observaciones' }}</span>
+                <span class="date-chip">{{ insp.inspectionDate }}</span>
+              </td>
+              <td>
+                <span class="status-badge" [class]="getResultClass(insp.result)">
+                  {{ insp.result }}
+                </span>
               </td>
               <td class="text-right actions-cell">
                 <button
