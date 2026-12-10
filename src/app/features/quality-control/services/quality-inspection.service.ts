@@ -20,6 +20,7 @@ export class QualityInspectionService {
     formData.append('batchId', request.batchId.toString());
     formData.append('userId', request.userId.toString());
     formData.append('result', request.result);
+    formData.append('withheldQuantity', request.withheldQuantity.toString());
     formData.append('file', request.file);
 
     if (request.observations) {
