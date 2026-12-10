@@ -9,6 +9,7 @@ export interface QualityInspectionRequest {
   batchId: number;
   userId: number;
   result: QualityStatus;
+  withheldQuantity: number;
   observations?: string;
   file: File;
 }
@@ -19,6 +20,7 @@ export interface QualityInspectionResponse {
   userName: string;
   inspectionDate: string;
   result: QualityStatus;
+  withheldQuantity: number;
   urlEvidence: string | null;
   observations: string | null;
 }
