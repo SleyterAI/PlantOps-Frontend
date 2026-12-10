@@ -4,9 +4,9 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
 import { AuthCookieService } from '../../../user/services/auth-cookie.service';
-import { QualityInspectionRequest, QualityInspectionResponse, QualityStatus} from '../../models/quality-inspection.interface';
+import { QualityInspectionRequest, QualityInspectionResponse, QualityStatus
+} from '../../models/quality-inspection.interface';
 import { BatchOption, InspectionSubmitEvent } from '../../models/inspection-form.interface';
-
 
 @Component({
   selector: 'app-inspection-form-modal',
@@ -44,6 +44,9 @@ export class InspectionFormModalComponent {
     result: this.fb.control<QualityStatus | null>(QualityStatus.PENDIENTE, {
       validators: [Validators.required]
     }),
+    withheldQuantity: this.fb.nonNullable.control<number>(0, {
+      validators: [Validators.required, Validators.min(0)]
+    }),
     observations: this.fb.nonNullable.control<string>('')
   });
 
@@ -60,12 +63,14 @@ export class InspectionFormModalComponent {
         this.form.patchValue({
           batchId: matchedBatch ? matchedBatch.id : null,
           result: current.result ?? QualityStatus.PENDIENTE,
+          withheldQuantity: current.withheldQuantity ?? 0,
           observations: current.observations ?? ''
         });
       } else {
         this.form.reset({
           batchId: null,
           result: QualityStatus.PENDIENTE,
+          withheldQuantity: 0,
           observations: ''
         });
       }
@@ -128,6 +133,7 @@ export class InspectionFormModalComponent {
       batchId: Number(selectedBatchId),
       userId,
       result: selectedResult,
+      withheldQuantity: Number(raw.withheldQuantity ?? 0),
       file,
       ...(trimmedObs ? { observations: trimmedObs } : {})
     };

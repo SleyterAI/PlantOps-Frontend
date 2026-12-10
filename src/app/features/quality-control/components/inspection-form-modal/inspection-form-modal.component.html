@@ -46,6 +46,23 @@
         </div>
 
         <div class="field field--full">
+          <label for="withheldQuantity">Cantidad retenida</label>
+          <input
+            id="withheldQuantity"
+            type="number"
+            min="0"
+            step="any"
+            formControlName="withheldQuantity"
+            [class.input-error]="hasError('withheldQuantity')" />
+          @if (hasError('withheldQuantity', 'required')) {
+            <span class="error-msg">La cantidad retenida es obligatoria.</span>
+          }
+          @if (hasError('withheldQuantity', 'min')) {
+            <span class="error-msg">La cantidad retenida no puede ser menor que 0.</span>
+          }
+        </div>
+
+        <div class="field field--full">
           <label for="evidenceFile">Evidencia fotográfica</label>
           <input
             id="evidenceFile"

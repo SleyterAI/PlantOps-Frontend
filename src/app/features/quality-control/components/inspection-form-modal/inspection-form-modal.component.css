@@ -173,3 +173,51 @@
     grid-template-columns: 1fr;
   }
 }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #263A35;
+}
+
+.field input[type="number"] {
+  height: 38px;
+  padding: 0 0.75rem;
+  border-radius: 10px;
+  border: 1px solid #c7bfb0;
+  background-color: #F5F3ED;
+  color: #263A35;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.field input[type="number"]:focus {
+  outline: 2px solid #B36A3C;
+  outline-offset: 1px;
+  background-color: #FCFBF8;
+  border-color: #B36A3C;
+}
+
+.field input[type="number"].input-error {
+  border-color: #96542b;
+  background-color: rgba(179, 106, 60, 0.1);
+}
+
+.error-msg {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #96542b;
+  line-height: 1.3;
+}
