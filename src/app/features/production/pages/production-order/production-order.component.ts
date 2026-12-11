@@ -59,7 +59,7 @@ export class ProductionOrderComponent implements OnDestroy {
       },
       error: (err) => {
         console.error('Error al guardar orden de producción:', err);
-        this.showToast('No se pudo guardar la orden de producción.', 'unsubscribe');
+        this.showToast(err?.error?.message ||'No se pudo guardar la orden de producción.', 'unsubscribe');
       }
     });
   }
@@ -72,7 +72,7 @@ export class ProductionOrderComponent implements OnDestroy {
       },
       error: (err) => {
         console.error('Error al eliminar orden de producción:', err);
-        this.showToast('No se pudo eliminar la orden de producción.', 'unsubscribe');
+        this.showToast(err?.error?.message ||'No se pudo eliminar la orden de producción.', 'unsubscribe');
       }
     });
   }

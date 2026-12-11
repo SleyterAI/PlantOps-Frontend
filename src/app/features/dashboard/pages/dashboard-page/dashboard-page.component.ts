@@ -104,7 +104,7 @@ export class DashboardPageComponent implements OnDestroy {
       error: (err) => {
         console.error('Error al exportar PDF:', err);
         this.isExportingPdf.set(false);
-        this.showToast('No se pudo descargar el reporte en PDF.', 'unsubscribe');
+        this.showToast(err?.error?.message ||'No se pudo descargar el reporte en PDF.', 'unsubscribe');
       }
     });
   }
@@ -124,7 +124,7 @@ export class DashboardPageComponent implements OnDestroy {
       error: (err) => {
         console.error('Error al exportar Excel:', err);
         this.isExportingExcel.set(false);
-        this.showToast('No se pudo descargar el reporte en Excel.', 'unsubscribe');
+        this.showToast(err?.error?.message ||'No se pudo descargar el reporte en Excel.', 'unsubscribe');
       }
     });
   }
