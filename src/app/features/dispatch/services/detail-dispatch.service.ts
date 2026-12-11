@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { DetailDispatchRequest, DetailDispatchResponse } from '../models/dispatch.interface';
+import { DetailDispatchRequest, DetailDispatchResponse, RepositionRequest } from '../models/dispatch.interface';
 import { environment } from '../../../environments/environment';
 
 @Injectable({
@@ -13,8 +13,12 @@ export class DetailDispatchService {
   private readonly http = inject(HttpClient);
   private readonly API_URL = `${environment.apiUrl}/detail-dispatch`;
 
-  create(request: DetailDispatchRequest): Observable<void> {
-    return this.http.post<void>(this.API_URL, request);
+  createDispatch(request: DetailDispatchRequest): Observable<void> {
+    return this.http.post<void>(`${this.API_URL}/dispatch`, request);
+  }
+
+  createResposition(request: RepositionRequest): Observable<void> {
+    return this.http.post<void>(`${this.API_URL}/reposition`, request);
   }
 
   findAll(): Observable<DetailDispatchResponse[]> {
