@@ -8,10 +8,11 @@ import { QualityInspectionRequest, QualityInspectionResponse, QualityStatus
 } from '../../models/quality-inspection.interface';
 import { BatchOption, InspectionSubmitEvent } from '../../models/inspection-form.interface';
 import { BatchService } from '../../../production/services/batch.service';
+import { TruncatePipe } from '../../../../core/pipes/truncate.pipe';
 
 @Component({
   selector: 'app-inspection-form-modal',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TruncatePipe],
   templateUrl: './inspection-form-modal.component.html',
   styleUrl: './inspection-form-modal.component.css'
 })
