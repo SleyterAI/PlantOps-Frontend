@@ -6,10 +6,11 @@ import {InspectionFormModalComponent} from '../../components/inspection-form-mod
 import { ToastComponent, ToastType } from '../../../../components/toast/toast.component';
 import { InspectionSubmitEvent } from '../../models/inspection-form.interface';
 import { HttpErrorResponse } from '@angular/common/http';
+import { TruncatePipe } from '../../../../core/pipes/truncate.pipe';
 
 @Component({
   selector: 'app-quality-inspection',
-  imports: [InspectionFormModalComponent, ToastComponent],
+  imports: [InspectionFormModalComponent, ToastComponent, TruncatePipe],
   templateUrl: './quality-inspection.component.html',
   styleUrl: './quality-inspection.component.css',
 })

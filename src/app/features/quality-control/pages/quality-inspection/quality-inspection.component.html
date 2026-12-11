@@ -19,8 +19,10 @@
       <table class="data-table">
         <thead>
           <tr>
+            <th>Id</th>
             <th>Inspector</th>
             <th>Codigo de Lote</th>
+            <th>Producto</th>
             <th>Retencion</th>
             <th>Observaciones</th>
             <th>Evidencia</th>
@@ -32,10 +34,12 @@
         <tbody>
           @for (insp of inspectionsResource.value(); track insp.id) {
             <tr>
+              <td class="prod-name">{{ insp.id }}</td>
               <td class="prod-name">{{ insp.userName }}</td>
               <td class="fw-bold">
                 <span class="code-pill">{{ insp.batchCode }}</span>
               </td>
+              <td class="prod-name">{{ insp.product_name | truncate:25 }}</td>
               <td>
                 <span class="date-chip">{{ insp.withheldQuantity }}</span>
               </td>
