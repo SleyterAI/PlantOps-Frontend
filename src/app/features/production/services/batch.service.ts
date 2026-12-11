@@ -17,4 +17,7 @@ export class BatchService {
     return this.http.get<BatchResponse[]>(this.apiUrl);
   }
 
+  findAllWithoutQualityInspection(): Observable<BatchResponse[]> {
+    return this.http.get<BatchResponse[]>(`${this.apiUrl}/no-quality`);
+  }
 }

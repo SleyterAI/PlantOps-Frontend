@@ -7,6 +7,7 @@ import { AuthCookieService } from '../../../user/services/auth-cookie.service';
 import { QualityInspectionRequest, QualityInspectionResponse, QualityStatus
 } from '../../models/quality-inspection.interface';
 import { BatchOption, InspectionSubmitEvent } from '../../models/inspection-form.interface';
+import { BatchService } from '../../../production/services/batch.service';
 
 @Component({
   selector: 'app-inspection-form-modal',
@@ -18,9 +19,10 @@ export class InspectionFormModalComponent {
   private fb = inject(FormBuilder);
   private http = inject(HttpClient);
   private readonly authCookieService = inject(AuthCookieService);
+  private readonly batchService = inject(BatchService);
 
   readonly batchesResource = rxResource<BatchOption[], void>({
-    stream: () => this.http.get<BatchOption[]>(`${environment.apiUrl}/batches`)
+    stream: () => this.batchService.findAllWithoutQualityInspection()
   });
 
   readonly statusOptions = [
