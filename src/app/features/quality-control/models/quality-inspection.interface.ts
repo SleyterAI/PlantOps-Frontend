@@ -23,6 +23,7 @@ export interface QualityInspectionResponse {
   withheldQuantity: number;
   urlEvidence: string | null;
   observations: string | null;
+  product_name: string;
 }
 
 export interface ErrorResponse {
