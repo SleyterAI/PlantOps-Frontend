@@ -25,11 +25,12 @@
           <thead>
             <tr>
               <th>Codigo</th>
-              <th>Resultado calidad</th>
+              <th>Producto</th>
               <th>Origen</th>
               <th>Destino</th>
               <th>Fecha de salida</th>
-              <th>Fecha estimada de llegada</th>
+              <th>Reposicion</th>
+              <th>Fecha de llegada</th>
               <th>Estado</th>
               <th class="text-right">Acciones</th>
             </tr>
@@ -40,16 +41,28 @@
                 <td class="fw-bold">
                   <span class="code-pill">{{ disp.dispatchCode }}</span>
                 </td>
-                <td>
-                  <span class="quality-chip">{{ disp.qualityResult }}</span>
-                </td>
+                <td class="prod-name">{{ disp.product_name | truncate:30}}</td>
                 <td class="prod-name">{{ disp.origin }}</td>
                 <td>
                   <span class="dest-chip">{{ disp.destination }}</span>
                 </td>
-                <td class="date-cell">{{ disp.departureDate | smallDate}}</td>
+                <td class="date-cell">{{ disp.departureDate | smallDate }}</td>
+                <td class="date-cell">
+                  @if (disp.isReplacement) {
+                    SI
+                  } @else {
+
+                    <button
+                      type="button"
+                      class="btn-dispatch-replenish"
+                      (click)="openRepositionModal(disp)"
+                      title="Registrar reposición"> NO
+                      <span class="material-symbols-outlined icon-base" aria-hidden="true">local_shipping</span>
+                    </button>
+                  }
+                </td>
                 <td>
-                  <span class="arrival-date">{{ disp.estimatedArrivalDate | smallDate}}</span>
+                  <span class="arrival-date">{{ disp.estimatedArrivalDate | smallDate }}</span>
                 </td>
                 <td>
                   <span class="status-pill" [class.status-pill--inactive]="!disp.status">
@@ -89,6 +102,13 @@
   <app-dispatch-form-modal
     (save)="onSaveDispatch($event)"
     (cancel)="closeFormModal()" />
+}
+
+@if (isRepositionModalOpen()) {
+  <app-reposition-form-modal
+    [dispatch]="selectedDispatchForReposition()"
+    (save)="onSaveReposition($event)"
+    (cancel)="closeRepositionModal()" />
 }
 
 <app-toast
