@@ -22,7 +22,7 @@
             [class.input-error]="hasError('batchId')">
             <option [ngValue]="null">Seleccione un lote</option>
             @for (batch of batchesResource.value() ?? []; track batch.id) {
-              <option [ngValue]="batch.id">{{ batch.batchCode }}</option>
+              <option [ngValue]="batch.id">{{ batch.batchCode }} - PENDIENTE</option>
             }
           </select>
           @if (hasError('batchId', 'required')) {
