@@ -6,7 +6,7 @@
         <h3>Registrar reposición</h3>
         @if (dispatch(); as disp) {
           <p class="modal-subtitle">
-            Despacho origen: <strong>{{ disp.dispatchCode }}</strong> · Destino: <strong>{{ disp.destination }}</strong>
+            Despacho origen: <strong>{{ disp.dispatchCode }}</strong> (ID #{{ disp.id }}) · Destino: <strong>{{ disp.destination }}</strong>
           </p>
         }
       </div>
@@ -16,6 +16,8 @@
     </div>
 
     <form [formGroup]="form" (ngSubmit)="onSubmit()" class="modal-form" novalidate>
+      <input type="hidden" formControlName="detailDispatchId" />
+
       <div class="form-grid">
         <div class="field field--full">
           <label for="repQualityInspectionId">Inspección</label>
@@ -70,10 +72,14 @@
         </div>
       </div>
 
+      @if (hasError('detailDispatchId')) {
+        <span class="error-msg">No se identificó el despacho origen (detailDispatchId).</span>
+      }
+
       <div class="modal-footer">
         <button type="button" class="btn-cancel" (click)="cancel.emit()">Cancelar</button>
         <button type="submit" class="btn-save" [disabled]="inspectionsResource.isLoading()">
-          Registrar reposición
+          Guardar reposición
         </button>
       </div>
     </form>

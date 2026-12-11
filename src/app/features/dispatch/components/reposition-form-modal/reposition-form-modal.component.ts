@@ -5,7 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
 import { QualityInspectionService } from '../../../quality-control/services/quality-inspection.service';
 import { QualityInspectionResponse } from '../../../quality-control/models/quality-inspection.interface';
-import { DetailDispatchRequest, DetailDispatchResponse } from '../../models/dispatch.interface';
+import { DetailDispatchResponse, RepositionRequest } from '../../models/dispatch.interface';
 
 export interface DestinationHqOption {
   id: number;
@@ -38,11 +38,11 @@ export class RepositionFormModalComponent {
   private readonly qualityInspectionService = inject(QualityInspectionService);
 
   dispatch = input<DetailDispatchResponse | null>(null);
-  save = output<DetailDispatchRequest>();
+  save = output<RepositionRequest>();
   cancel = output<void>();
 
   readonly inspectionsResource = rxResource<QualityInspectionResponse[], void>({
-    stream: () => this.qualityInspectionService.findAllWithDispatch()
+    stream: () => this.qualityInspectionService.findAllWithoutDispatch()
   });
 
   readonly destinationsResource = rxResource<DestinationHqOption[], void>({
@@ -52,6 +52,10 @@ export class RepositionFormModalComponent {
   submitted = signal(false);
 
   form = this.fb.group({
+    detailDispatchId: this.fb.control<number | null>(null, [
+      Validators.required,
+      Validators.min(1)
+    ]),
     qualityInspectionId: this.fb.control<number | null>(null, [
       Validators.required,
       Validators.min(1)
@@ -65,9 +69,10 @@ export class RepositionFormModalComponent {
 
   constructor() {
     effect(() => {
-      this.dispatch();
+      const current = this.dispatch();
       this.submitted.set(false);
       this.form.reset({
+        detailDispatchId: current?.id ?? null,
         qualityInspectionId: null,
         destinationHqId: null,
         estimatedArrivalDate: ''
@@ -95,11 +100,18 @@ export class RepositionFormModalComponent {
     }
 
     const raw = this.form.getRawValue();
-    if (raw.qualityInspectionId == null || raw.destinationHqId == null) {
+    const detailDispatchId = raw.detailDispatchId ?? this.dispatch()?.id ?? null;
+
+    if (
+      detailDispatchId == null ||
+      raw.qualityInspectionId == null ||
+      raw.destinationHqId == null
+    ) {
       return;
     }
 
-    const payload: DetailDispatchRequest = {
+    const payload: RepositionRequest = {
+      detailDispatchId: Number(detailDispatchId),
       qualityInspectionId: Number(raw.qualityInspectionId),
       destinationHqId: Number(raw.destinationHqId),
       estimatedArrivalDate: toLocalDateTimeFuture(raw.estimatedArrivalDate)
