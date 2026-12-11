@@ -15,6 +15,8 @@ export interface DetailDispatchResponse {
   departureDate: string;
   estimatedArrivalDate: string;
   status: DispatchStatus;
+  isReplacement: boolean;
+  product_name: string;
 }
 
 export enum DispatchStatus{
@@ -22,4 +24,11 @@ export enum DispatchStatus{
   EN_TRANSITO = 'EN_TRANSITO',
   RECIBIDO = 'RECIBIDO',
   CON_DIFERENCIAS = 'CON_DIFERENCIAS'
+}
+
+export interface RepositionRequest {
+  qualityInspectionId: number;
+  destinationHqId: number;
+  estimatedArrivalDate: string;
+  detailDispatchId: number;
 }
