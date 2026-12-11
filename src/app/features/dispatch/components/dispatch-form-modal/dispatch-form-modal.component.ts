@@ -32,7 +32,11 @@ export class DispatchFormModalComponent {
   private readonly locationService = inject(LocationService);
 
   readonly inspectionsResource = rxResource<QualityInspectionOption[], void>({
-    stream: () => this.qualityService.findAll()
+    stream: () => this.qualityService.findAllWithoutDispatch()
+  });
+
+  readonly inspections2Resource = rxResource<QualityInspectionOption[], void>({
+    stream: () => this.qualityService.findAllWithDispatch()
   });
 
   readonly locationsResource = rxResource<DestinationHqOption[], void>({

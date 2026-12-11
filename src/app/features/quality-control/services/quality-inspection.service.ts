@@ -35,6 +35,16 @@ export class QualityInspectionService {
     return this.http.get<QualityInspectionResponse[]>(this.apiUrl);
   }
 
+  // BUSCAR TODAS LAS INSPECCIONES SIN DISPATCH
+  findAllWithoutDispatch(): Observable<QualityInspectionResponse[]> {
+    return this.http.get<QualityInspectionResponse[]>(`${this.apiUrl}/no-dispatch`);
+  }
+
+  // BUSCAR TODAS LAS INSPECCIONES CON DISPATCH
+  findAllWithDispatch(): Observable<QualityInspectionResponse[]> {
+    return this.http.get<QualityInspectionResponse[]>(`${this.apiUrl}/dispatch`);
+  }
+
   // BUSCAR INSPECCIÓN POR ID
   findById(id: number): Observable<QualityInspectionResponse> {
     return this.http.get<QualityInspectionResponse>(`${this.apiUrl}/${id}`);
