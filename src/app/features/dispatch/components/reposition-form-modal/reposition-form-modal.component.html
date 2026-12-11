@@ -1,0 +1,81 @@
+<div class="modal-backdrop" (click)="cancel.emit()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <span class="modal-eyebrow">Reposición de despacho · Trazabilidad FEFO</span>
+        <h3>Registrar reposición</h3>
+        @if (dispatch(); as disp) {
+          <p class="modal-subtitle">
+            Despacho origen: <strong>{{ disp.dispatchCode }}</strong> · Destino: <strong>{{ disp.destination }}</strong>
+          </p>
+        }
+      </div>
+      <button type="button" class="icon-close" (click)="cancel.emit()" aria-label="Cerrar modal">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="modal-form" novalidate>
+      <div class="form-grid">
+        <div class="field field--full">
+          <label for="repQualityInspectionId">Inspección</label>
+          <select
+            id="repQualityInspectionId"
+            formControlName="qualityInspectionId"
+            [class.input-error]="hasError('qualityInspectionId')">
+            <option [ngValue]="null">
+              {{ inspectionsResource.isLoading() ? 'Cargando inspecciones...' : 'Seleccione una inspección' }}
+            </option>
+            @for (insp of inspectionsResource.value() ?? []; track insp.id) {
+              <option [ngValue]="insp.id">
+                {{ 'INSP - ' + insp.batchCode +' - '+ insp.product_name }}
+              </option>
+            }
+          </select>
+          @if (inspectionsResource.error()) {
+            <span class="error-msg">No se pudieron cargar las inspecciones con despacho.</span>
+          } @else if (hasError('qualityInspectionId', 'required') || hasError('qualityInspectionId', 'min')) {
+            <span class="error-msg">La inspección de calidad es obligatoria.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="repDestinationHqId">Destino</label>
+          <select
+            id="repDestinationHqId"
+            formControlName="destinationHqId"
+            [class.input-error]="hasError('destinationHqId')">
+            <option [ngValue]="null">
+              {{ destinationsResource.isLoading() ? 'Cargando destinos...' : 'Seleccione destino' }}
+            </option>
+            @for (dest of destinationsResource.value() ?? []; track dest.id) {
+              <option [ngValue]="dest.id">{{ dest.name || dest.locationName || ('Sede #' + dest.id) }}</option>
+            }
+          </select>
+          @if (hasError('destinationHqId', 'required') || hasError('destinationHqId', 'min')) {
+            <span class="error-msg">La sede de destino es obligatoria.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="repEstimatedArrivalDate">Fecha estimada de llegada</label>
+          <input
+            id="repEstimatedArrivalDate"
+            type="datetime-local"
+            formControlName="estimatedArrivalDate"
+            [class.input-error]="hasError('estimatedArrivalDate')" />
+          @if (hasError('estimatedArrivalDate', 'required')) {
+            <span class="error-msg">La fecha estimada de llegada es obligatoria.</span>
+          }
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" (click)="cancel.emit()">Cancelar</button>
+        <button type="submit" class="btn-save" [disabled]="inspectionsResource.isLoading()">
+          Registrar reposición
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
