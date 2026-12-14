@@ -3,6 +3,7 @@ import { QualityStatus } from "../../quality-control/models/quality-inspection.i
 export interface DetailDispatchRequest {
   qualityInspectionId: number;
   destinationHqId: number;
+  quantity: number;
   estimatedArrivalDate: string;
 }
 
@@ -30,6 +31,7 @@ export interface RepositionRequest {
   qualityInspectionId: number;
   destinationHqId: number;
   estimatedArrivalDate: string;
+  quantity: number;
   detailDispatchId: number;
 }
 
@@ -48,4 +50,5 @@ export interface TimeLineResponse{
   inventoryDate: string;
   dispatchCode: string;
   dispatchStatus: string;
+  dispatchQuantity: string;
 }
