@@ -32,3 +32,20 @@ export interface RepositionRequest {
   estimatedArrivalDate: string;
   detailDispatchId: number;
 }
+
+export interface DispatchRequest{
+  dispatchId: number;
+}
+
+export interface TimeLineResponse{
+  orderProductionCode: string;
+  orderProductionDate: string;
+  initialQuantity: number;
+  qualityStatus: string;
+  qualityInspectionDate: string;
+  qualityInspector: string;
+  availableQuantity: number;
+  inventoryDate: string;
+  dispatchCode: string;
+  dispatchStatus: string;
+}
