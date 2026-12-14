@@ -15,23 +15,23 @@
   </div>
 
   @if (hasArrived()) {
-  <div class="arrival-banner" role="status">
-    <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
-    <div>
-      <strong>Su despacho llegó al destino</strong>
-      <span>El recorrido hacia {{ dispatch().destination }} completó su tiempo estimado de llegada.</span>
+    <div class="arrival-banner" role="status">
+      <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+      <div>
+        <strong>Su despacho llegó al destino</strong>
+        <span>El recorrido hacia {{ dispatch().destination }} completó su tiempo estimado de llegada.</span>
+      </div>
     </div>
-  </div>
   }
 
   <div class="telemetry-bar">
     <div class="telemetry-item">
       <span>Salida</span>
-      <strong>{{ dispatch().departureDate | smallDate}}</strong>
+      <strong>{{ dispatch().departureDate | smallDate }}</strong>
     </div>
     <div class="telemetry-item">
       <span>Llegada estimada</span>
-      <strong>{{ dispatch().estimatedArrivalDate | smallDate}}</strong>
+      <strong>{{ dispatch().estimatedArrivalDate | smallDate }}</strong>
     </div>
     <div class="telemetry-item">
       <span>Avance estimado</span>
@@ -43,15 +43,74 @@
     <div class="progress-fill" [style.width.%]="progressPercent()"></div>
   </div>
 
-  <div class="map-card">
-    <div #mapCanvas class="map-canvas" role="region" aria-label="Mapa del trayecto del despacho"></div>
+  <div class="split-content">
+    <div class="map-card">
+      <div #mapCanvas class="map-canvas" role="region" aria-label="Mapa del trayecto del despacho"></div>
 
-    @if (locationsResource.isLoading()) {
-    <div class="map-status" role="status">Cargando ubicaciones…</div>
-    } @else if (locationsResource.error()) {
-    <div class="map-status map-status--error" role="alert">
-      No se pudo obtener la ubicación exacta de origen o destino.
+      @if (locationsResource.isLoading()) {
+        <div class="map-status" role="status">Cargando ubicaciones…</div>
+      } @else if (locationsResource.error()) {
+        <div class="map-status map-status--error" role="alert">
+          No se pudo obtener la ubicación exacta de origen o destino.
+        </div>
+      }
     </div>
-    }
+
+    <aside class="timeline-card" aria-label="Línea de tiempo del despacho">
+      <div class="timeline-header">
+        <h3>Línea de Tiempo · {{ dispatch().dispatchCode }}</h3>
+        <span class="timeline-badge">{{ dispatch().status }}</span>
+      </div>
+
+      @if (timelineResource.isLoading()) {
+        <div class="timeline-state" role="status">
+          <span class="material-symbols-outlined spin-icon" aria-hidden="true">sync</span>
+          <span>Cargando trazabilidad del despacho…</span>
+        </div>
+      } @else if (timelineResource.error()) {
+        <div class="timeline-state timeline-state--error" role="alert">
+          <span class="material-symbols-outlined" aria-hidden="true">error</span>
+          <span>No se pudo cargar la línea de tiempo.</span>
+          <button type="button" class="btn-retry-sm" (click)="timelineResource.reload()">Reintentar</button>
+        </div>
+      } @else if (timelineResource.value(); as tl) {
+        <ol class="timeline-list">
+          <li class="timeline-step is-done">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-body">
+              <strong>1. Fabricación ({{ tl.orderProductionCode }})</strong>
+              <strong>Fecha de Fabricación: {{ tl.orderProductionDate }}</strong>
+              <span>{{ tl.initialQuantity }} un. registradas</span>
+            </div>
+          </li>
+
+          <li class="timeline-step is-done">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-body">
+              <strong>2. Control de calidad: {{ tl.qualityStatus }}</strong>
+              <strong>Fecha Control de calidad: {{ tl.qualityInspectionDate }}</strong>
+              <span>Inspector: {{ tl.qualityInspector }}</span>
+            </div>
+          </li>
+
+          <li class="timeline-step is-done">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-body">
+              <strong>3. Stock disponible FEFO</strong>
+              <strong>Fecha ingreso a inventario: {{ tl.inventoryDate }}</strong>
+              <span>Disponible: {{ tl.availableQuantity }} un.</span>
+            </div>
+          </li>
+
+          <li class="timeline-step is-active">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-body">
+              <strong>4. Despacho {{ tl.dispatchCode }} ({{ tl.dispatchStatus }})</strong>
+              <span>{{ tl.availableQuantity }} un. hacia {{ dispatch().destination }}</span>
+            </div>
+          </li>
+        </ol>
+      }
+    </aside>
   </div>
 </div>

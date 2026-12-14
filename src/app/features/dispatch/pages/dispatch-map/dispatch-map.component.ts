@@ -1,17 +1,17 @@
-import {AfterViewInit, Component,  computed,  effect,  ElementRef,  inject,  input,  OnDestroy,  output,  signal,  viewChild
+import {AfterViewInit,Component,computed,effect,ElementRef,inject,input,OnDestroy,output,signal,viewChild
 } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { HttpClient } from '@angular/common/http';
 import * as L from 'leaflet';
 import { environment } from '../../../../environments/environment';
-import { DetailDispatchResponse } from '../../models/dispatch.interface';
+import {
+  DetailDispatchResponse,
+  DispatchRequest,
+  TimeLineResponse
+} from '../../models/dispatch.interface';
 import { SmallDatePipe } from '../../../../core/pipes/small-date.pipe';
-
-interface LocationCoordItem {
-  name: string;
-  latitude?: number;
-  longitude?: number;
-}
+import { DetailDispatchService } from '../../services/detail-dispatch.service';
+import { LocationCoordItem } from '../../models/location.interface';
 
 @Component({
   selector: 'app-dispatch-map',
@@ -20,14 +20,23 @@ interface LocationCoordItem {
   styleUrl: './dispatch-map.component.css'
 })
 export class DispatchMapComponent implements AfterViewInit, OnDestroy {
-  private http = inject(HttpClient);
-  private mapContainer = viewChild<ElementRef<HTMLDivElement>>('mapCanvas');
+  private readonly http = inject(HttpClient);
+  private readonly dispatchService = inject(DetailDispatchService);
+  private readonly mapContainer = viewChild<ElementRef<HTMLDivElement>>('mapCanvas');
 
   dispatch = input.required<DetailDispatchResponse>();
   back = output<void>();
 
   readonly locationsResource = rxResource<LocationCoordItem[], void>({
     stream: () => this.http.get<LocationCoordItem[]>(`${environment.apiUrl}/locations/active`)
+  });
+
+  readonly timelineResource = rxResource<TimeLineResponse, number>({
+    params: () => this.dispatch().id,
+    stream: ({ params: dispatchId }) => {
+      const request: DispatchRequest = { dispatchId };
+      return this.dispatchService.getTimeLine(request);
+    }
   });
 
   nowMs = signal<number>(Date.now());
@@ -109,6 +118,11 @@ export class DispatchMapComponent implements AfterViewInit, OnDestroy {
       const p = this.progress();
       const { origin, destination } = this.coords();
       this.updateMapElements(origin, destination, p);
+    });
+
+    effect(() => {
+      this.dispatch().id;
+      this.timelineResource.reload();
     });
   }
 
