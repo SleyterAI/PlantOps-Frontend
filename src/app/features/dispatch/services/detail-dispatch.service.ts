@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { DetailDispatchRequest, DetailDispatchResponse, RepositionRequest } from '../models/dispatch.interface';
+import { DetailDispatchRequest, DetailDispatchResponse, DispatchRequest, RepositionRequest, TimeLineResponse } from '../models/dispatch.interface';
 import { environment } from '../../../environments/environment';
 
 @Injectable({
@@ -24,4 +24,8 @@ export class DetailDispatchService {
   findAll(): Observable<DetailDispatchResponse[]> {
     return this.http.get<DetailDispatchResponse[]>(this.API_URL);
   }
+
+  getTimeLine(request: DispatchRequest): Observable<TimeLineResponse> {
+  return this.http.post<TimeLineResponse>(`${this.API_URL}/traceability`, request);
+}
 }
