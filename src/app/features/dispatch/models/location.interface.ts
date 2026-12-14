@@ -29,3 +29,9 @@ export interface LocationSubmitEvent {
   isEdit: boolean;
   locationId?: number;
 }
+
+export interface LocationCoordItem {
+  name: string;
+  latitude?: number;
+  longitude?: number;
+}
