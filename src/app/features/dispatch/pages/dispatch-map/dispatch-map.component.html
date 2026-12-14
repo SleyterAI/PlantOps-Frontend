@@ -96,9 +96,9 @@
           <li class="timeline-step is-done">
             <span class="timeline-dot" aria-hidden="true"></span>
             <div class="timeline-body">
-              <strong>3. Stock disponible FEFO</strong>
+              <strong>3. Ingreso Almacen Planta</strong>
               <strong>Fecha ingreso a inventario: {{ tl.inventoryDate }}</strong>
-              <span>Disponible: {{ tl.availableQuantity }} un.</span>
+              <span>Disponible actual FEFO: {{ tl.availableQuantity }} un.</span>
             </div>
           </li>
 
@@ -106,7 +106,7 @@
             <span class="timeline-dot" aria-hidden="true"></span>
             <div class="timeline-body">
               <strong>4. Despacho {{ tl.dispatchCode }} ({{ tl.dispatchStatus }})</strong>
-              <span>{{ tl.availableQuantity }} un. hacia {{ dispatch().destination }}</span>
+              <span>{{ tl.dispatchQuantity }} un. hacia {{ dispatch().destination }}</span>
             </div>
           </li>
         </ol>
