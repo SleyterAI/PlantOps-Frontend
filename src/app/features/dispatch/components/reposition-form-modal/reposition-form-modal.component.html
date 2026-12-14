@@ -59,6 +59,23 @@
           }
         </div>
 
+        <div class="field field--full">
+          <label for="repQuantity">Cantidad a reponer</label>
+          <input
+            id="repQuantity"
+            type="number"
+            min="1"
+            step="1"
+            formControlName="quantity"
+            placeholder="Ej. 50"
+            [class.input-error]="hasError('quantity')" />
+          @if (hasError('quantity', 'required')) {
+            <span class="error-msg">La cantidad es obligatoria.</span>
+          } @else if (hasError('quantity', 'min')) {
+            <span class="error-msg">La cantidad debe ser mayor a 0.</span>
+          }
+        </div>
+
         <div class="field">
           <label for="repEstimatedArrivalDate">Fecha estimada de llegada</label>
           <input

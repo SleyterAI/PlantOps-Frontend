@@ -42,7 +42,7 @@ export class RepositionFormModalComponent {
   cancel = output<void>();
 
   readonly inspectionsResource = rxResource<QualityInspectionResponse[], void>({
-    stream: () => this.qualityInspectionService.findAllWithoutDispatch()
+    stream: () => this.qualityInspectionService.findAllWithAvailableInventory()
   });
 
   readonly destinationsResource = rxResource<DestinationHqOption[], void>({
@@ -64,6 +64,10 @@ export class RepositionFormModalComponent {
       Validators.required,
       Validators.min(1)
     ]),
+    quantity: this.fb.control<number | null>(null, [
+      Validators.required,
+      Validators.min(1)
+    ]),
     estimatedArrivalDate: this.fb.nonNullable.control('', [Validators.required])
   });
 
@@ -75,6 +79,7 @@ export class RepositionFormModalComponent {
         detailDispatchId: current?.id ?? null,
         qualityInspectionId: null,
         destinationHqId: null,
+        quantity: null,
         estimatedArrivalDate: ''
       });
     });
@@ -105,7 +110,8 @@ export class RepositionFormModalComponent {
     if (
       detailDispatchId == null ||
       raw.qualityInspectionId == null ||
-      raw.destinationHqId == null
+      raw.destinationHqId == null||
+      raw.quantity == null
     ) {
       return;
     }
@@ -114,6 +120,7 @@ export class RepositionFormModalComponent {
       detailDispatchId: Number(detailDispatchId),
       qualityInspectionId: Number(raw.qualityInspectionId),
       destinationHqId: Number(raw.destinationHqId),
+      quantity: Number(raw.quantity),
       estimatedArrivalDate: toLocalDateTimeFuture(raw.estimatedArrivalDate)
     };
 

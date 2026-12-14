@@ -55,6 +55,9 @@ export class DispatchFormModalComponent {
     destinationHqId: this.fb.control<number | null>(null, {
       validators: [Validators.required]
     }),
+    quantity: this.fb.control<number | null>(null, [
+      Validators.required, Validators.min(1)
+    ]),
     estimatedArrivalDate: this.fb.nonNullable.control<string>('', {
       validators: [Validators.required]
     })
@@ -88,8 +91,9 @@ export class DispatchFormModalComponent {
 
     const inspectionId = this.form.value.qualityInspectionId;
     const destinationId = this.form.value.destinationHqId;
+    const quantity = this.form.value.quantity;
 
-    if (this.form.invalid || inspectionId == null || destinationId == null) {
+    if (this.form.invalid || inspectionId == null || destinationId == null || quantity == null) {
       return;
     }
 
@@ -97,6 +101,7 @@ export class DispatchFormModalComponent {
     const request: DetailDispatchRequest = {
       qualityInspectionId: Number(inspectionId),
       destinationHqId: Number(destinationId),
+      quantity: Number(raw.quantity),
       estimatedArrivalDate: raw.estimatedArrivalDate
     };
 
