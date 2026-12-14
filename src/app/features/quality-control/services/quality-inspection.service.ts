@@ -45,15 +45,20 @@ export class QualityInspectionService {
     return this.http.get<QualityInspectionResponse[]>(`${this.apiUrl}/dispatch`);
   }
 
+  // BUSCAR TODAS LAS INSPECCIONES CON cantidad disponible
+  findAllWithAvailableInventory(): Observable<QualityInspectionResponse[]> {
+    return this.http.get<QualityInspectionResponse[]>(`${this.apiUrl}/available-inventory`);
+  }
+
   // BUSCAR INSPECCIÓN POR ID
   findById(id: number): Observable<QualityInspectionResponse> {
     return this.http.get<QualityInspectionResponse>(`${this.apiUrl}/${id}`);
   }
 
   // BUSCAR INSPECCIONES POR LOTE
-  findByBatchId(batchId: number): Observable<QualityInspectionResponse[]> {
+  /*findByBatchId(batchId: number): Observable<QualityInspectionResponse[]> {
     return this.http.get<QualityInspectionResponse[]>(`${this.apiUrl}/batch/${batchId}`);
-  }
+  }*/
 
   // BUSCAR INSPECCIONES POR INSPECTOR
   findByInspectorId(userId: number): Observable<QualityInspectionResponse[]> {
