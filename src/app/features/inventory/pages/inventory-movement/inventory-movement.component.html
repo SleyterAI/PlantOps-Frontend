@@ -32,6 +32,78 @@
       </button>
     </div>
   } @else {
+    <!-- BARRA DE BÚSQUEDA Y FILTROS -->
+    <div class="toolbar-card">
+      <div class="search-box">
+        <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Buscar por usuario, producto, origen, destino o tipo..."
+          [value]="searchQuery()"
+          (input)="onSearchChange($any($event.target).value)" />
+        @if (searchQuery()) {
+          <button
+            type="button"
+            class="clear-search-btn"
+            (click)="onSearchChange('')"
+            title="Limpiar búsqueda"
+            aria-label="Limpiar búsqueda">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        }
+      </div>
+
+      <div class="filters-group">
+        <select
+          class="filter-select"
+          aria-label="Filtrar por producto"
+          [value]="selectedProduct()"
+          (change)="onProductChange($any($event.target).value)">
+          <option value="ALL">Todos los productos</option>
+          @for (prodName of productOptions(); track prodName) {
+            <option [value]="prodName">{{ prodName }}</option>
+          }
+        </select>
+
+        <select
+          class="filter-select"
+          aria-label="Filtrar por ubicación"
+          [value]="selectedLocation()"
+          (change)="onLocationChange($any($event.target).value)">
+          <option value="ALL">Todas las ubicaciones</option>
+          @for (loc of locationOptions(); track loc) {
+            <option [value]="loc">{{ loc }}</option>
+          }
+        </select>
+
+        <select
+          class="filter-select"
+          aria-label="Filtrar por tipo de movimiento"
+          [value]="selectedType()"
+          (change)="onTypeChange($any($event.target).value)">
+          <option value="ALL">Todos los tipos</option>
+          @for (t of movementTypeOptions; track t) {
+            <option [value]="t">{{ t }}</option>
+          }
+        </select>
+
+        <input
+          type="date"
+          class="filter-date"
+          aria-label="Filtrar por fecha"
+          [value]="selectedDate()"
+          (change)="onDateChange($any($event.target).value)" />
+
+        @if (hasActiveFilters()) {
+          <button type="button" class="btn-clear-filters" (click)="clearFilters()">
+            <span class="material-symbols-outlined" aria-hidden="true">filter_alt_off</span>
+            Limpiar
+          </button>
+        }
+      </div>
+    </div>
+
     <div class="table-container">
       <div class="table-wrapper">
         <table class="data-table">
@@ -47,7 +119,7 @@
             </tr>
           </thead>
           <tbody>
-            @for (inv of inventoryMovResource.value(); track inv.id) {
+            @for (inv of paginatedMovements(); track inv.id) {
               <tr>
                 <td class="fw-bold">
                   <span class="code-pill">{{ inv.username }}</span>
@@ -65,16 +137,20 @@
                 <td>
                   <span class="type-chip">{{ inv.type }}</span>
                 </td>
-
-                <td class="date-cell">{{ inv.date | smallDate}}</td>
+                <td class="date-cell">{{ inv.date | smallDate }}</td>
               </tr>
             } @empty {
               <tr>
                 <td colspan="7" class="empty-state">
                   <div class="empty-box">
                     <span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span>
-                    <strong>No hay movimientos de inventario registrados.</strong>
-                    <span>Los movimientos aparecerán aquí conforme se registren operaciones en planta.</span>
+                    @if (hasActiveFilters()) {
+                      <strong>No se encontraron movimientos con esos filtros.</strong>
+                      <span>Intenta ajustar tu búsqueda o limpia los filtros aplicados.</span>
+                    } @else {
+                      <strong>No hay movimientos de inventario registrados.</strong>
+                      <span>Los movimientos aparecerán aquí conforme se registren operaciones en planta.</span>
+                    }
                   </div>
                 </td>
               </tr>
@@ -82,7 +158,40 @@
           </tbody>
         </table>
       </div>
+
+      <!-- PIE DE PAGINACIÓN (10 FILAS POR PÁGINA) -->
+      @if (filteredMovements().length > 0) {
+        <div class="pagination-bar">
+          <span class="pagination-info">
+            Mostrando <strong>{{ paginationSummary().start }}</strong>–<strong>{{ paginationSummary().end }}</strong>
+            de <strong>{{ paginationSummary().total }}</strong> movimientos
+          </span>
+
+          <div class="pagination-controls">
+            <button
+              type="button"
+              class="page-btn"
+              [disabled]="currentPage() <= 1"
+              (click)="previousPage()"
+              aria-label="Página anterior">
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+            </button>
+
+            <span class="page-indicator">
+              Página <strong>{{ currentPage() }}</strong> de <strong>{{ totalPages() }}</strong>
+            </span>
+
+            <button
+              type="button"
+              class="page-btn"
+              [disabled]="currentPage() >= totalPages()"
+              (click)="nextPage()"
+              aria-label="Página siguiente">
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+        </div>
+      }
     </div>
   }
 </div>
-
