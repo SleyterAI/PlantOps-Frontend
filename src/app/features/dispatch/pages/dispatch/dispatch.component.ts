@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy, signal } from '@angular/core';
+import { Component, computed, effect, inject, OnDestroy, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { DetailDispatchService } from '../../services/detail-dispatch.service';
 import { DetailDispatchRequest, DetailDispatchResponse, RepositionRequest } from '../../models/dispatch.interface';
@@ -20,9 +20,19 @@ import { HttpErrorResponse } from '@angular/common/http';
 export class DispatchComponent implements OnDestroy {
   private readonly dispatchService = inject(DetailDispatchService);
 
+  readonly pageSize = 5;
+
   readonly dispatchResource = rxResource<DetailDispatchResponse[], void>({
     stream: () => this.dispatchService.findAll()
   });
+
+  // Búsqueda y filtros
+  searchQuery = signal('');
+  selectedOrigin = signal<string>('ALL');
+  selectedDestination = signal<string>('ALL');
+  selectedReplacement = signal<'ALL' | 'YES' | 'NO'>('ALL');
+  selectedStatus = signal<string>('ALL');
+  currentPage = signal(1);
 
   isFormModalOpen = signal(false);
   isRepositionModalOpen = signal(false);
@@ -32,6 +42,178 @@ export class DispatchComponent implements OnDestroy {
   toastMessage = signal<string | null>(null);
   toastType = signal<ToastType>('success');
   private toastTimeout: ReturnType<typeof setTimeout> | null = null;
+
+  readonly originOptions = computed<string[]>(() => {
+    const items = this.dispatchResource.value() ?? [];
+    const unique = new Set<string>();
+    for (const item of items) {
+      if (item.origin) {
+        unique.add(item.origin);
+      }
+    }
+    return Array.from(unique).sort((a, b) => a.localeCompare(b));
+  });
+
+  readonly destinationOptions = computed<string[]>(() => {
+    const items = this.dispatchResource.value() ?? [];
+    const unique = new Set<string>();
+    for (const item of items) {
+      if (item.destination) {
+        unique.add(item.destination);
+      }
+    }
+    return Array.from(unique).sort((a, b) => a.localeCompare(b));
+  });
+
+  readonly statusOptions = computed<string[]>(() => {
+    const items = this.dispatchResource.value() ?? [];
+    const unique = new Set<string>();
+    for (const item of items) {
+      if (item.status) {
+        unique.add(String(item.status));
+      }
+    }
+    return Array.from(unique).sort((a, b) => a.localeCompare(b));
+  });
+
+  readonly filteredDispatches = computed<DetailDispatchResponse[]>(() => {
+    const items = this.dispatchResource.value() ?? [];
+    const term = this.searchQuery().trim().toLowerCase();
+    const origin = this.selectedOrigin();
+    const destination = this.selectedDestination();
+    const replacement = this.selectedReplacement();
+    const status = this.selectedStatus();
+
+    return items.filter((disp) => {
+      if (origin !== 'ALL' && disp.origin !== origin) {
+        return false;
+      }
+
+      if (destination !== 'ALL' && disp.destination !== destination) {
+        return false;
+      }
+
+      if (replacement === 'YES' && !disp.isReplacement) {
+        return false;
+      }
+      if (replacement === 'NO' && disp.isReplacement) {
+        return false;
+      }
+
+      if (status !== 'ALL' && String(disp.status) !== status) {
+        return false;
+      }
+
+      if (!term) {
+        return true;
+      }
+
+      const haystack = [
+        disp.dispatchCode,
+        disp.product_name,
+        disp.origin,
+        disp.destination,
+        disp.departureDate ?? '',
+        disp.estimatedArrivalDate ?? '',
+        String(disp.status ?? ''),
+        disp.isReplacement ? 'si reposicion' : 'no'
+      ]
+        .join(' ')
+        .toLowerCase();
+
+      return haystack.includes(term);
+    });
+  });
+
+  readonly totalPages = computed<number>(() => {
+    const total = this.filteredDispatches().length;
+    return Math.max(1, Math.ceil(total / this.pageSize));
+  });
+
+  readonly paginatedDispatches = computed<DetailDispatchResponse[]>(() => {
+    const page = Math.min(this.currentPage(), this.totalPages());
+    const startIndex = (page - 1) * this.pageSize;
+    return this.filteredDispatches().slice(startIndex, startIndex + this.pageSize);
+  });
+
+  readonly paginationSummary = computed(() => {
+    const total = this.filteredDispatches().length;
+    if (total === 0) {
+      return { start: 0, end: 0, total: 0 };
+    }
+    const page = Math.min(this.currentPage(), this.totalPages());
+    const start = (page - 1) * this.pageSize + 1;
+    const end = Math.min(page * this.pageSize, total);
+    return { start, end, total };
+  });
+
+  readonly hasActiveFilters = computed<boolean>(() => {
+    return (
+      this.searchQuery().trim().length > 0 ||
+      this.selectedOrigin() !== 'ALL' ||
+      this.selectedDestination() !== 'ALL' ||
+      this.selectedReplacement() !== 'ALL' ||
+      this.selectedStatus() !== 'ALL'
+    );
+  });
+
+  constructor() {
+    effect(() => {
+      const maxPage = this.totalPages();
+      if (this.currentPage() > maxPage) {
+        this.currentPage.set(maxPage);
+      }
+    });
+  }
+
+  onSearchChange(value: string): void {
+    this.searchQuery.set(value);
+    this.currentPage.set(1);
+  }
+
+  onOriginChange(value: string): void {
+    this.selectedOrigin.set(value);
+    this.currentPage.set(1);
+  }
+
+  onDestinationChange(value: string): void {
+    this.selectedDestination.set(value);
+    this.currentPage.set(1);
+  }
+
+  onReplacementChange(value: string): void {
+    if (value === 'ALL' || value === 'YES' || value === 'NO') {
+      this.selectedReplacement.set(value);
+      this.currentPage.set(1);
+    }
+  }
+
+  onStatusChange(value: string): void {
+    this.selectedStatus.set(value);
+    this.currentPage.set(1);
+  }
+
+  clearFilters(): void {
+    this.searchQuery.set('');
+    this.selectedOrigin.set('ALL');
+    this.selectedDestination.set('ALL');
+    this.selectedReplacement.set('ALL');
+    this.selectedStatus.set('ALL');
+    this.currentPage.set(1);
+  }
+
+  goToPage(page: number): void {
+    const bounded = Math.max(1, Math.min(page, this.totalPages()));
+    this.currentPage.set(bounded);
+  }
+
+  previousPage(): void {
+    this.goToPage(this.currentPage() - 1);
+  }
+
+  nextPage(): void {
+    this.goToPage(this.currentPage() + 1);
+  }
 
   openCreateModal(): void {
     this.isFormModalOpen.set(true);
@@ -60,7 +242,7 @@ export class DispatchComponent implements OnDestroy {
       },
       error: (err: HttpErrorResponse) => {
         console.error('Error al registrar despacho:', err);
-        this.showToast(err?.error?.message ||'No se pudo registrar el despacho.', 'unsubscribe');
+        this.showToast(err?.error?.message || 'No se pudo registrar el despacho.', 'unsubscribe');
       }
     });
   }
@@ -74,7 +256,7 @@ export class DispatchComponent implements OnDestroy {
       },
       error: (err) => {
         console.error('Error al registrar despacho de reposición:', err);
-        this.showToast(err?.error?.message ||'No se pudo registrar el despacho de reposición.', 'unsubscribe');
+        this.showToast(err?.error?.message || 'No se pudo registrar el despacho de reposición.', 'unsubscribe');
       }
     });
   }

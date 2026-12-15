@@ -19,6 +19,81 @@
       </button>
     </div>
 
+    <!-- BARRA DE BÚSQUEDA Y FILTROS -->
+    <div class="toolbar-card">
+      <div class="search-box">
+        <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Buscar por código, producto, origen, destino o estado..."
+          [value]="searchQuery()"
+          (input)="onSearchChange($any($event.target).value)" />
+        @if (searchQuery()) {
+          <button
+            type="button"
+            class="clear-search-btn"
+            (click)="onSearchChange('')"
+            title="Limpiar búsqueda"
+            aria-label="Limpiar búsqueda">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        }
+      </div>
+
+      <div class="filters-group">
+        <select
+          class="filter-select"
+          aria-label="Filtrar por origen"
+          [value]="selectedOrigin()"
+          (change)="onOriginChange($any($event.target).value)">
+          <option value="ALL">Todos los orígenes</option>
+          @for (orig of originOptions(); track orig) {
+            <option [value]="orig">{{ orig }}</option>
+          }
+        </select>
+
+        <select
+          class="filter-select"
+          aria-label="Filtrar por destino"
+          [value]="selectedDestination()"
+          (change)="onDestinationChange($any($event.target).value)">
+          <option value="ALL">Todos los destinos</option>
+          @for (dest of destinationOptions(); track dest) {
+            <option [value]="dest">{{ dest }}</option>
+          }
+        </select>
+
+        <select
+          class="filter-select"
+          aria-label="Filtrar por reposición"
+          [value]="selectedReplacement()"
+          (change)="onReplacementChange($any($event.target).value)">
+          <option value="ALL">Reposición: Todos</option>
+          <option value="YES">Reposición: Sí</option>
+          <option value="NO">Reposición: No</option>
+        </select>
+
+        <select
+          class="filter-select"
+          aria-label="Filtrar por estado"
+          [value]="selectedStatus()"
+          (change)="onStatusChange($any($event.target).value)">
+          <option value="ALL">Todos los estados</option>
+          @for (st of statusOptions(); track st) {
+            <option [value]="st">{{ st }}</option>
+          }
+        </select>
+
+        @if (hasActiveFilters()) {
+          <button type="button" class="btn-clear-filters" (click)="clearFilters()">
+            <span class="material-symbols-outlined" aria-hidden="true">filter_alt_off</span>
+            Limpiar
+          </button>
+        }
+      </div>
+    </div>
+
     <div class="table-container">
       <div class="table-wrapper">
         <table class="data-table">
@@ -36,12 +111,12 @@
             </tr>
           </thead>
           <tbody>
-            @for (disp of dispatchResource.value(); track disp.id) {
+            @for (disp of paginatedDispatches(); track disp.id) {
               <tr>
                 <td class="fw-bold">
                   <span class="code-pill">{{ disp.dispatchCode }}</span>
                 </td>
-                <td class="prod-name">{{ disp.product_name | truncate:30}}</td>
+                <td class="prod-name">{{ disp.product_name | truncate:30 }}</td>
                 <td class="prod-name">{{ disp.origin }}</td>
                 <td>
                   <span class="dest-chip">{{ disp.destination }}</span>
@@ -51,12 +126,12 @@
                   @if (disp.isReplacement) {
                     SI
                   } @else {
-
                     <button
                       type="button"
                       class="btn-dispatch-replenish"
                       (click)="openRepositionModal(disp)"
-                      title="Registrar reposición"> NO
+                      title="Registrar reposición">
+                      NO
                       <span class="material-symbols-outlined icon-base" aria-hidden="true">local_shipping</span>
                     </button>
                   }
@@ -82,11 +157,16 @@
               </tr>
             } @empty {
               <tr>
-                <td colspan="8" class="empty-state">
+                <td colspan="9" class="empty-state">
                   <div class="empty-box">
                     <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
-                    <strong>No tienes despachos registrados.</strong>
-                    <span>Crea un despacho para programar envíos y visualizar su trayecto en el mapa.</span>
+                    @if (hasActiveFilters()) {
+                      <strong>No se encontraron despachos con esos filtros.</strong>
+                      <span>Intenta ajustar tu búsqueda o limpia los filtros aplicados.</span>
+                    } @else {
+                      <strong>No tienes despachos registrados.</strong>
+                      <span>Crea un despacho para programar envíos y visualizar su trayecto en el mapa.</span>
+                    }
                   </div>
                 </td>
               </tr>
@@ -94,6 +174,40 @@
           </tbody>
         </table>
       </div>
+
+      <!-- PIE DE PAGINACIÓN (10 FILAS POR PÁGINA) -->
+      @if (filteredDispatches().length > 0) {
+        <div class="pagination-bar">
+          <span class="pagination-info">
+            Mostrando <strong>{{ paginationSummary().start }}</strong>–<strong>{{ paginationSummary().end }}</strong>
+            de <strong>{{ paginationSummary().total }}</strong> despachos
+          </span>
+
+          <div class="pagination-controls">
+            <button
+              type="button"
+              class="page-btn"
+              [disabled]="currentPage() <= 1"
+              (click)="previousPage()"
+              aria-label="Página anterior">
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+            </button>
+
+            <span class="page-indicator">
+              Página <strong>{{ currentPage() }}</strong> de <strong>{{ totalPages() }}</strong>
+            </span>
+
+            <button
+              type="button"
+              class="page-btn"
+              [disabled]="currentPage() >= totalPages()"
+              (click)="nextPage()"
+              aria-label="Página siguiente">
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+        </div>
+      }
     </div>
   </div>
 }
