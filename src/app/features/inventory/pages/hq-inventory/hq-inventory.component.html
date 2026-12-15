@@ -9,6 +9,82 @@
     </div>
   </div>
 
+  <!-- BARRA DE BÚSQUEDA Y FILTROS -->
+  <div class="toolbar-card">
+    <div class="search-box">
+      <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Buscar por sede, producto, estado o fecha..."
+        [value]="searchQuery()"
+        (input)="onSearchChange($any($event.target).value)" />
+      @if (searchQuery()) {
+        <button
+          type="button"
+          class="clear-search-btn"
+          (click)="onSearchChange('')"
+          title="Limpiar búsqueda"
+          aria-label="Limpiar búsqueda">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      }
+    </div>
+
+    <div class="filters-group">
+      <select
+        class="filter-select"
+        aria-label="Filtrar por sede principal"
+        [value]="selectedLocation()"
+        (change)="onLocationChange($any($event.target).value)">
+        <option value="ALL">Todas las sedes</option>
+        @for (locName of locationOptions(); track locName) {
+          <option [value]="locName">{{ locName }}</option>
+        }
+      </select>
+
+      <select
+        class="filter-select"
+        aria-label="Filtrar por estado FEFO"
+        [value]="selectedFefoStatus()"
+        (change)="onFefoStatusChange($any($event.target).value)">
+        <option value="ALL">Todos los estados FEFO</option>
+        @for (status of fefoStatusOptions; track status) {
+          <option [value]="status">
+            @switch (status) {
+              @case (FefoStatus.VIGENTE) {
+                Vigente
+              }
+              @case (FefoStatus.PROXIMO_A_VENCER) {
+                Próximo a vencer
+              }
+              @case (FefoStatus.VENCIDO) {
+                Vencido
+              }
+              @default {
+                {{ status }}
+              }
+            }
+          </option>
+        }
+      </select>
+
+      <input
+        type="date"
+        class="filter-date"
+        aria-label="Filtrar por fecha de actualización"
+        [value]="selectedUpdateDate()"
+        (change)="onUpdateDateChange($any($event.target).value)" />
+
+      @if (hasActiveFilters()) {
+        <button type="button" class="btn-clear-filters" (click)="clearFilters()">
+          <span class="material-symbols-outlined" aria-hidden="true">filter_alt_off</span>
+          Limpiar
+        </button>
+      }
+    </div>
+  </div>
+
   <div class="table-container">
     <div class="table-wrapper">
       <table class="data-table">
@@ -23,7 +99,7 @@
           </tr>
         </thead>
         <tbody>
-          @for (hq of hqInventoryResource.value(); track hq.id) {
+          @for (hq of paginatedInventory(); track hq.id) {
             <tr>
               <td class="fw-bold">
                 <span class="code-pill">{{ hq.locationName }}</span>
@@ -64,8 +140,13 @@
               <td colspan="6" class="empty-state">
                 <div class="empty-box">
                   <span class="material-symbols-outlined" aria-hidden="true">warehouse</span>
-                  <strong>No hay registros de inventario en sede principal.</strong>
-                  <span>Las existencias aparecerán aquí cuando se registren movimientos o recepciones.</span>
+                  @if (hasActiveFilters()) {
+                    <strong>No se encontraron registros con esos filtros.</strong>
+                    <span>Intenta ajustar tu búsqueda o limpia los filtros aplicados.</span>
+                  } @else {
+                    <strong>No hay registros de inventario en sede principal.</strong>
+                    <span>Las existencias aparecerán aquí cuando se registren movimientos o recepciones.</span>
+                  }
                 </div>
               </td>
             </tr>
@@ -73,6 +154,39 @@
         </tbody>
       </table>
     </div>
+
+    <!-- PIE DE PAGINACIÓN (10 FILAS POR PÁGINA) -->
+    @if (filteredInventory().length > 0) {
+      <div class="pagination-bar">
+        <span class="pagination-info">
+          Mostrando <strong>{{ paginationSummary().start }}</strong>–<strong>{{ paginationSummary().end }}</strong>
+          de <strong>{{ paginationSummary().total }}</strong> registros
+        </span>
+
+        <div class="pagination-controls">
+          <button
+            type="button"
+            class="page-btn"
+            [disabled]="currentPage() <= 1"
+            (click)="previousPage()"
+            aria-label="Página anterior">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+          </button>
+
+          <span class="page-indicator">
+            Página <strong>{{ currentPage() }}</strong> de <strong>{{ totalPages() }}</strong>
+          </span>
+
+          <button
+            type="button"
+            class="page-btn"
+            [disabled]="currentPage() >= totalPages()"
+            (click)="nextPage()"
+            aria-label="Página siguiente">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </div>
+    }
   </div>
 </div>
-
