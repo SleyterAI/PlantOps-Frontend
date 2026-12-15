@@ -14,12 +14,65 @@
     </button>
   </div>
 
+  <!-- BARRA DE BÚSQUEDA Y FILTROS -->
+  <div class="toolbar-card">
+    <div class="search-box">
+      <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Buscar por código, nombre, dirección o responsable..."
+        [value]="searchQuery()"
+        (input)="onSearchChange($any($event.target).value)" />
+      @if (searchQuery()) {
+        <button
+          type="button"
+          class="clear-search-btn"
+          (click)="onSearchChange('')"
+          title="Limpiar búsqueda"
+          aria-label="Limpiar búsqueda">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      }
+    </div>
+
+    <div class="filters-group">
+      <select
+        class="filter-select"
+        aria-label="Filtrar por tipo de locación"
+        [value]="selectedType()"
+        (change)="onTypeChange($any($event.target).value)">
+        <option value="ALL">Todos los tipos</option>
+        @for (type of locationTypes; track type) {
+          <option [value]="type">{{ type }}</option>
+        }
+      </select>
+
+      <select
+        class="filter-select"
+        aria-label="Filtrar por estado"
+        [value]="selectedStatus()"
+        (change)="onStatusChange($any($event.target).value)">
+        <option value="ALL">Todos los estados</option>
+        <option value="ACTIVE">Activos</option>
+        <option value="INACTIVE">Inactivos</option>
+      </select>
+
+      @if (hasActiveFilters()) {
+        <button type="button" class="btn-clear-filters" (click)="clearFilters()">
+          <span class="material-symbols-outlined" aria-hidden="true">filter_alt_off</span>
+          Limpiar
+        </button>
+      }
+    </div>
+  </div>
+
   <div class="table-container">
     <div class="table-wrapper">
       <table class="data-table">
         <thead>
           <tr>
-            <th>Locacion Codigo</th>
+            <th>Codigo</th>
             <th>Nombre</th>
             <th>Direccion</th>
             <th>Latitud</th>
@@ -31,7 +84,7 @@
           </tr>
         </thead>
         <tbody>
-          @for (loc of locationsResource.value(); track loc.id) {
+          @for (loc of paginatedLocations(); track loc.id) {
             <tr>
               <td class="fw-bold">
                 <span class="code-pill">{{ loc.locationCode }}</span>
@@ -65,8 +118,10 @@
                   type="button"
                   class="action-btn action-btn--cancel"
                   (click)="subscription(loc)"
-                  title="Dar de baja locación">
-                  <span class="material-symbols-outlined" aria-hidden="true">cancel</span>
+                  [title]="loc.active ? 'Dar de baja locación' : 'Activar locación'">
+                  <span class="material-symbols-outlined" aria-hidden="true">
+                    {{ loc.active ? 'cancel' : 'check_circle' }}
+                  </span>
                 </button>
               </td>
             </tr>
@@ -75,8 +130,13 @@
               <td colspan="9" class="empty-state">
                 <div class="empty-box">
                   <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
-                  <strong>No tienes locaciones registradas.</strong>
-                  <span>Crea una sede o almacén para gestionar ubicaciones y despachos.</span>
+                  @if (hasActiveFilters()) {
+                    <strong>No se encontraron locaciones con esos filtros.</strong>
+                    <span>Intenta ajustar tu búsqueda o limpia los filtros aplicados.</span>
+                  } @else {
+                    <strong>No tienes locaciones registradas.</strong>
+                    <span>Crea una sede o almacén para gestionar ubicaciones y despachos.</span>
+                  }
                 </div>
               </td>
             </tr>
@@ -84,6 +144,40 @@
         </tbody>
       </table>
     </div>
+
+    <!-- PIE DE PAGINACIÓN (10 FILAS POR PÁGINA) -->
+    @if (filteredLocations().length > 0) {
+      <div class="pagination-bar">
+        <span class="pagination-info">
+          Mostrando <strong>{{ paginationSummary().start }}</strong>–<strong>{{ paginationSummary().end }}</strong>
+          de <strong>{{ paginationSummary().total }}</strong> locaciones
+        </span>
+
+        <div class="pagination-controls">
+          <button
+            type="button"
+            class="page-btn"
+            [disabled]="currentPage() <= 1"
+            (click)="previousPage()"
+            aria-label="Página anterior">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+          </button>
+
+          <span class="page-indicator">
+            Página <strong>{{ currentPage() }}</strong> de <strong>{{ totalPages() }}</strong>
+          </span>
+
+          <button
+            type="button"
+            class="page-btn"
+            [disabled]="currentPage() >= totalPages()"
+            (click)="nextPage()"
+            aria-label="Página siguiente">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </div>
+    }
   </div>
 </div>
 
