@@ -9,6 +9,67 @@
     </div>
   </div>
 
+  <!-- BARRA DE BÚSQUEDA Y FILTROS -->
+  <div class="toolbar-card">
+    <div class="search-box">
+      <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Buscar por código de lote, producto, estado o fecha..."
+        [value]="searchQuery()"
+        (input)="onSearchChange($any($event.target).value)" />
+      @if (searchQuery()) {
+        <button
+          type="button"
+          class="clear-search-btn"
+          (click)="onSearchChange('')"
+          title="Limpiar búsqueda"
+          aria-label="Limpiar búsqueda">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      }
+    </div>
+
+    <div class="filters-group">
+      <select
+        class="filter-select"
+        aria-label="Filtrar por producto"
+        [value]="selectedProduct()"
+        (change)="onProductChange($any($event.target).value)">
+        <option value="ALL">Todos los productos</option>
+        @for (prodName of productOptions(); track prodName) {
+          <option [value]="prodName">{{ prodName }}</option>
+        }
+      </select>
+
+      <select
+        class="filter-select"
+        aria-label="Filtrar por inspección de calidad"
+        [value]="selectedQualityStatus()"
+        (change)="onQualityStatusChange($any($event.target).value)">
+        <option value="ALL">Todos los estados de calidad</option>
+        @for (status of qualityStatusOptions(); track status) {
+          <option [value]="status">{{ status }}</option>
+        }
+      </select>
+
+      <input
+        type="date"
+        class="filter-date"
+        aria-label="Filtrar por fecha de expiración"
+        [value]="selectedExpirationDate()"
+        (change)="onExpirationDateChange($any($event.target).value)" />
+
+      @if (hasActiveFilters()) {
+        <button type="button" class="btn-clear-filters" (click)="clearFilters()">
+          <span class="material-symbols-outlined" aria-hidden="true">filter_alt_off</span>
+          Limpiar
+        </button>
+      }
+    </div>
+  </div>
+
   <div class="table-container">
     <div class="table-wrapper">
       <table class="data-table">
@@ -23,7 +84,7 @@
           </tr>
         </thead>
         <tbody>
-          @for (batch of batchesResource.value(); track batch.id) {
+          @for (batch of paginatedBatches(); track batch.id) {
             <tr>
               <td class="fw-bold">
                 <span class="code-pill">{{ batch.batchCode }}</span>
@@ -43,8 +104,13 @@
               <td colspan="6" class="empty-state">
                 <div class="empty-box">
                   <span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span>
-                  <strong>No tienes lotes registrados.</strong>
-                  <span>Registra corridas de producción para generar lotes con trazabilidad FEFO.</span>
+                  @if (hasActiveFilters()) {
+                    <strong>No se encontraron lotes con esos filtros.</strong>
+                    <span>Intenta ajustar tu búsqueda o limpia los filtros aplicados.</span>
+                  } @else {
+                    <strong>No tienes lotes registrados.</strong>
+                    <span>Registra corridas de producción para generar lotes con trazabilidad FEFO.</span>
+                  }
                 </div>
               </td>
             </tr>
@@ -52,5 +118,39 @@
         </tbody>
       </table>
     </div>
+
+    <!-- PIE DE PAGINACIÓN (10 FILAS POR PÁGINA) -->
+    @if (filteredBatches().length > 0) {
+      <div class="pagination-bar">
+        <span class="pagination-info">
+          Mostrando <strong>{{ paginationSummary().start }}</strong>–<strong>{{ paginationSummary().end }}</strong>
+          de <strong>{{ paginationSummary().total }}</strong> lotes
+        </span>
+
+        <div class="pagination-controls">
+          <button
+            type="button"
+            class="page-btn"
+            [disabled]="currentPage() <= 1"
+            (click)="previousPage()"
+            aria-label="Página anterior">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+          </button>
+
+          <span class="page-indicator">
+            Página <strong>{{ currentPage() }}</strong> de <strong>{{ totalPages() }}</strong>
+          </span>
+
+          <button
+            type="button"
+            class="page-btn"
+            [disabled]="currentPage() >= totalPages()"
+            (click)="nextPage()"
+            aria-label="Página siguiente">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </div>
+    }
   </div>
 </div>
