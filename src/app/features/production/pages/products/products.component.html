@@ -8,11 +8,63 @@
       </p>
     </div>
 
-    <button type="button" class="btn-create" (click)="openCreateModal()"
-    >
+    <button type="button" class="btn-create" (click)="openCreateModal()">
       <span class="material-symbols-outlined" aria-hidden="true">add</span>
       Crear producto
     </button>
+  </div>
+
+  <!-- BARRA DE BÚSQUEDA Y FILTROS -->
+  <div class="toolbar-card">
+    <div class="search-box">
+      <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Buscar por código, nombre, presentación o unidad..."
+        [value]="searchQuery()"
+        (input)="onSearchChange($any($event.target).value)" />
+      @if (searchQuery()) {
+        <button
+          type="button"
+          class="clear-search-btn"
+          (click)="onSearchChange('')"
+          title="Limpiar búsqueda"
+          aria-label="Limpiar búsqueda">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      }
+    </div>
+
+    <div class="filters-group">
+      <select
+        class="filter-select"
+        aria-label="Filtrar por categoría"
+        [value]="selectedCategory()"
+        (change)="onCategoryChange($any($event.target).value)">
+        <option value="ALL">Todas las categorías</option>
+        @for (cat of categories(); track cat) {
+          <option [value]="cat">{{ cat }}</option>
+        }
+      </select>
+
+      <select
+        class="filter-select"
+        aria-label="Filtrar por estado"
+        [value]="selectedStatus()"
+        (change)="onStatusChange($any($event.target).value)">
+        <option value="ALL">Todos los estados</option>
+        <option value="ACTIVE">Activos</option>
+        <option value="INACTIVE">Inactivos</option>
+      </select>
+
+      @if (hasActiveFilters()) {
+        <button type="button" class="btn-clear-filters" (click)="clearFilters()">
+          <span class="material-symbols-outlined" aria-hidden="true">filter_alt_off</span>
+          Limpiar
+        </button>
+      }
+    </div>
   </div>
 
   <div class="table-container">
@@ -20,18 +72,18 @@
       <table class="data-table">
         <thead>
           <tr>
-            <th>Internal Code</th>
+            <th>Codigo</th>
             <th>Name</th>
             <th>Categoria</th>
             <th>Presentacion</th>
-            <th>Unidad de medida</th>
-            <th>Vida util en dias</th>
+            <th>Unidad</th>
+            <th>Vida util</th>
             <th>Estado</th>
             <th class="text-right">Acciones</th>
           </tr>
         </thead>
         <tbody>
-          @for (prod of productResource.value(); track prod.id) {
+          @for (prod of paginatedProducts(); track prod.id) {
             <tr>
               <td class="fw-bold">
                 <span class="code-pill">{{ prod.internalCode }}</span>
@@ -45,7 +97,11 @@
               <td>
                 <span class="shelf-life">{{ prod.daysUsefulLife }} días</span>
               </td>
-              <td>{{ prod.active ? 'Activo' : 'Inactivo' }}</td>
+              <td>
+                <span class="status-badge" [class.status-badge--inactive]="!prod.active">
+                  {{ prod.active ? 'Activo' : 'Inactivo' }}
+                </span>
+              </td>
               <td class="text-right actions-cell">
                 <button
                   type="button"
@@ -58,8 +114,10 @@
                   type="button"
                   class="action-btn action-btn--cancel"
                   (click)="unsubscribeProduct(prod)"
-                  title="Dar de baja producto">
-                  <span class="material-symbols-outlined" aria-hidden="true">cancel</span>
+                  [title]="prod.active ? 'Dar de baja producto' : 'Activar producto'">
+                  <span class="material-symbols-outlined" aria-hidden="true">
+                    {{ prod.active ? 'cancel' : 'check_circle' }}
+                  </span>
                 </button>
               </td>
             </tr>
@@ -68,8 +126,13 @@
               <td colspan="8" class="empty-state">
                 <div class="empty-box">
                   <span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>
-                  <strong>No tienes productos registrados.</strong>
-                  <span>Registra conservas enlatadas o bebidas envasadas para iniciar corridas de lotes.</span>
+                  @if (hasActiveFilters()) {
+                    <strong>No se encontraron productos con esos filtros.</strong>
+                    <span>Intenta ajustar tu búsqueda o limpia los filtros aplicados.</span>
+                  } @else {
+                    <strong>No tienes productos registrados.</strong>
+                    <span>Registra conservas enlatadas o bebidas envasadas para iniciar corridas de lotes.</span>
+                  }
                 </div>
               </td>
             </tr>
@@ -77,6 +140,40 @@
         </tbody>
       </table>
     </div>
+
+    <!-- PIE DE PAGINACIÓN (10 FILAS POR PÁGINA) -->
+    @if (filteredProducts().length > 0) {
+      <div class="pagination-bar">
+        <span class="pagination-info">
+          Mostrando <strong>{{ paginationSummary().start }}</strong>–<strong>{{ paginationSummary().end }}</strong>
+          de <strong>{{ paginationSummary().total }}</strong> productos
+        </span>
+
+        <div class="pagination-controls">
+          <button
+            type="button"
+            class="page-btn"
+            [disabled]="currentPage() <= 1"
+            (click)="previousPage()"
+            aria-label="Página anterior">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+          </button>
+
+          <span class="page-indicator">
+            Página <strong>{{ currentPage() }}</strong> de <strong>{{ totalPages() }}</strong>
+          </span>
+
+          <button
+            type="button"
+            class="page-btn"
+            [disabled]="currentPage() >= totalPages()"
+            (click)="nextPage()"
+            aria-label="Página siguiente">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </div>
+    }
   </div>
 </div>
 
