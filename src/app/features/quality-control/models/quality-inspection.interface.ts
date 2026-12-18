@@ -30,3 +30,10 @@ export interface ErrorResponse {
   status: number;
   message: string;
 }
+
+export interface QualityInspectionSummaryResponse{
+  id: number;
+  batchCode: string;
+  result: QualityStatus;
+  product_name: string;
+}
