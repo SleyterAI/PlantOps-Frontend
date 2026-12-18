@@ -9,6 +9,7 @@ import { ToastComponent, ToastType } from '../../../../components/toast/toast.co
 import { SmallDatePipe } from '../../../../core/pipes/small-date.pipe';
 import { TruncatePipe } from '../../../../core/pipes/truncate.pipe';
 import { HttpErrorResponse } from '@angular/common/http';
+import { ProcessDeliveryService } from '../../services/process-delivery.service';
 
 @Component({
   selector: 'app-dispatch',
@@ -19,6 +20,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 })
 export class DispatchComponent implements OnDestroy {
   private readonly dispatchService = inject(DetailDispatchService);
+  private readonly processDeliveryService = inject(ProcessDeliveryService);
 
   readonly pageSize = 5;
 
@@ -234,7 +236,7 @@ export class DispatchComponent implements OnDestroy {
   }
 
   onSaveDispatch(request: DetailDispatchRequest): void {
-    this.dispatchService.createDispatch(request).subscribe({
+    this.processDeliveryService.createDispatch(request).subscribe({
       next: () => {
         this.closeFormModal();
         this.dispatchResource.reload();
@@ -248,7 +250,7 @@ export class DispatchComponent implements OnDestroy {
   }
 
   onSaveReposition(request: RepositionRequest): void {
-    this.dispatchService.createResposition(request).subscribe({
+    this.processDeliveryService.createResposition(request).subscribe({
       next: () => {
         this.closeRepositionModal();
         this.dispatchResource.reload();
