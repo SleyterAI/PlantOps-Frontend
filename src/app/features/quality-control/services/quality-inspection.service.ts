@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { QualityInspectionRequest, QualityInspectionResponse } from '../models/quality-inspection.interface';
+import { QualityInspectionRequest, QualityInspectionResponse, QualityInspectionSummaryResponse } from '../models/quality-inspection.interface';
 import { environment } from '../../../environments/environment';
 
 
@@ -36,17 +36,17 @@ export class QualityInspectionService {
   }
 
   // BUSCAR TODAS LAS INSPECCIONES SIN DISPATCH
-  findAllWithoutDispatch(): Observable<QualityInspectionResponse[]> {
+  findAllWithoutDispatch(): Observable<QualityInspectionSummaryResponse[]> {
     return this.http.get<QualityInspectionResponse[]>(`${this.apiUrl}/no-dispatch`);
   }
 
   // BUSCAR TODAS LAS INSPECCIONES CON DISPATCH
-  findAllWithDispatch(): Observable<QualityInspectionResponse[]> {
+  findAllWithDispatch(): Observable<QualityInspectionSummaryResponse[]> {
     return this.http.get<QualityInspectionResponse[]>(`${this.apiUrl}/dispatch`);
   }
 
   // BUSCAR TODAS LAS INSPECCIONES CON cantidad disponible
-  findAllWithAvailableInventory(): Observable<QualityInspectionResponse[]> {
+  findAllWithAvailableInventory(): Observable<QualityInspectionSummaryResponse[]> {
     return this.http.get<QualityInspectionResponse[]>(`${this.apiUrl}/available-inventory`);
   }
 
