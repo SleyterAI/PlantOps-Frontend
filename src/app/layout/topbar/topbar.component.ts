@@ -23,6 +23,7 @@ export class TopbarComponent {
   }
 
   email = this.authCookieService.getEmail();
+  role = this.authCookieService.getRole();
 
   isUserMenuOpen = signal<boolean>(false);
   breadcrumbs = signal<string[]>(['SoftDevoluciones', 'Inicio']);
