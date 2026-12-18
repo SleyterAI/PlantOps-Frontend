@@ -13,14 +13,6 @@ export class DetailDispatchService {
   private readonly http = inject(HttpClient);
   private readonly API_URL = `${environment.apiUrl}/detail-dispatch`;
 
-  createDispatch(request: DetailDispatchRequest): Observable<void> {
-    return this.http.post<void>(`${this.API_URL}/dispatch`, request);
-  }
-
-  createResposition(request: RepositionRequest): Observable<void> {
-    return this.http.post<void>(`${this.API_URL}/reposition`, request);
-  }
-
   findAll(): Observable<DetailDispatchResponse[]> {
     return this.http.get<DetailDispatchResponse[]>(this.API_URL);
   }
