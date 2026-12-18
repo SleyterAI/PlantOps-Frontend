@@ -41,7 +41,7 @@ export class RepositionFormModalComponent {
   save = output<RepositionRequest>();
   cancel = output<void>();
 
-  readonly inspectionsResource = rxResource<QualityInspectionResponse[], void>({
+  readonly inspectionsResource = rxResource({
     stream: () => this.qualityInspectionService.findAllWithAvailableInventory()
   });
 
