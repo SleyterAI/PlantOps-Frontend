@@ -21,7 +21,7 @@
             <option [ngValue]="null">Seleccione una inspección</option>
             @for (insp of inspectionsResource.value() ?? []; track insp.id) {
               <option [ngValue]="insp.id">
-                {{ insp.batchCode }} — {{ insp.result }}
+                {{ insp.batchCode }} — {{ insp.result }} — {{ insp.product_name}}
               </option>
             }
           </select>

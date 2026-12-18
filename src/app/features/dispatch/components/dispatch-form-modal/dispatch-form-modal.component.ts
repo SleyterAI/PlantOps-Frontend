@@ -6,6 +6,7 @@ import { environment } from '../../../../environments/environment';
 import { DetailDispatchRequest } from '../../models/dispatch.interface';
 import { QualityInspectionService } from '../../../quality-control/services/quality-inspection.service';
 import { LocationService } from '../../services/location.service';
+import { QualityInspectionSummaryResponse } from '../../../quality-control/models/quality-inspection.interface';
 
 export interface QualityInspectionOption {
   id: number;
@@ -31,12 +32,8 @@ export class DispatchFormModalComponent {
   private readonly qualityService = inject(QualityInspectionService);
   private readonly locationService = inject(LocationService);
 
-  readonly inspectionsResource = rxResource<QualityInspectionOption[], void>({
-    stream: () => this.qualityService.findAllWithoutDispatch()
-  });
-
-  readonly inspections2Resource = rxResource<QualityInspectionOption[], void>({
-    stream: () => this.qualityService.findAllWithDispatch()
+  readonly inspectionsResource = rxResource({
+    stream: () => this.qualityService.findAllWithAvailableInventory()
   });
 
   readonly locationsResource = rxResource<DestinationHqOption[], void>({
